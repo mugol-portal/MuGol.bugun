@@ -7,7 +7,7 @@
 
     <!-- PWA -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#08090f">
+    <meta name="theme-color" content="#eaf4fd">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,543 +16,129 @@
     <link rel="icon" href="logo.png">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Oswald:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..1000;1,400..700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <style>
+
         :root {
-            --bg: #08090f;
-            --surface: rgba(15, 18, 30, 0.85);
-            --border: rgba(255,255,255,0.07);
-            --text: #f0ead6;
-            --muted: #6b7280;
-            --accent: #c9a96e;
-            --accent2: #e8d5a3;
-
-            --war:     #e05c5c;
-            --sci:     #4abe9e;
-            --lit:     #e07ab0;
-            --art:     #a07de0;
-            --dis:     #e08a40;
-            --emp:     #e0c040;
+            --bg:#eaf4fd; --surface:#ffffff; --line:#d3e5f5; --text:#16324f; --muted:#5f7d9a;
+            --paper:#ffffff; --ink:#16324f; --paper-line:#c9dff2; --red:#e5484d;
+            --accent:#2f8fe6; --accent2:#1b74c9; --accent-soft:#e3f1fd;
+            --war:#d9453f; --sci:#12957a; --lit:#d2467f; --art:#7a5ad6; --dis:#e07b1a; --emp:#b88a00; --gen:#5f7d9a;
+            --shadow:0 10px 28px -14px rgba(36,110,180,.35);
+            --disp:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+            --serif:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
         }
-
-        /* ─── LIGHT MODE ─── */
-        :root.light-mode {
-            --bg: #f5f0e8;
-            --surface: rgba(255, 253, 245, 0.92);
-            --border: rgba(0,0,0,0.1);
-            --text: #1c1710;
-            --muted: #6b5e4a;
-            --accent: #9a6e30;
-            --accent2: #7a5020;
+        :root.dark-mode {
+            --bg:#0c1a2b; --surface:#13263b; --line:#24405c; --text:#e6f1fb; --muted:#8fb0cf;
+            --paper:#16304a; --ink:#e6f1fb; --paper-line:#2c4a68; --accent:#4aa3f0; --accent2:#8cc8fa; --accent-soft:#1a3550;
+            --war:#ff8a80; --sci:#4fd1ae; --lit:#f58ab8; --art:#b39cff; --dis:#ffb066; --emp:#f0cc5a; --gen:#8fb0cf;
+            --shadow:0 12px 28px -14px rgba(0,0,0,.7);
         }
-        :root.light-mode body {
-            background: var(--bg) !important;
-            background-image:
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(154,110,48,0.1) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 40% at 0% 100%, rgba(120,80,40,0.06) 0%, transparent 60%) !important;
-        }
-        :root.light-mode .glass-box { background: rgba(255,252,242,0.94); border-color: rgba(0,0,0,0.08); }
-        :root.light-mode .day { color: rgba(28,23,16,0.7); }
-        :root.light-mode .daily-quote { color: rgba(28,23,16,0.55); }
-        :root.light-mode .ec-text { color: rgba(28,23,16,0.85); }
-        :root.light-mode .filter-btn { color: var(--muted); background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.1); }
-        :root.light-mode .share-btn { color: var(--muted); background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.1); }
-        :root.light-mode .event-card { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.07); }
-        :root.light-mode .ec-body { border-top-color: rgba(0,0,0,0.07); }
-        :root.light-mode .ec-text { color: rgba(28,23,16,0.82); }
-
-        /* ─── LIGHT MODE — kart renk uyumu ─── */
-        :root.light-mode .theme-war  .ec-top { background: linear-gradient(135deg, rgba(180,40,40,0.12) 0%, rgba(180,40,40,0.06) 100%); }
-        :root.light-mode .theme-war  .ec-year { color: #a01818; }
-        :root.light-mode .theme-sci  .ec-top { background: linear-gradient(135deg, rgba(20,130,100,0.12) 0%, rgba(20,130,100,0.06) 100%); }
-        :root.light-mode .theme-sci  .ec-year { color: #116645; }
-        :root.light-mode .theme-lit  .ec-top { background: linear-gradient(135deg, rgba(170,50,110,0.12) 0%, rgba(170,50,110,0.06) 100%); }
-        :root.light-mode .theme-lit  .ec-year { color: #8a1050; }
-        :root.light-mode .theme-art  .ec-top { background: linear-gradient(135deg, rgba(90,40,180,0.12) 0%, rgba(90,40,180,0.06) 100%); }
-        :root.light-mode .theme-art  .ec-year { color: #4a1a90; }
-        :root.light-mode .theme-dis  .ec-top { background: linear-gradient(135deg, rgba(190,90,10,0.12) 0%, rgba(190,90,10,0.06) 100%); }
-        :root.light-mode .theme-dis  .ec-year { color: #8b4010; }
-        :root.light-mode .theme-emp  .ec-top { background: linear-gradient(135deg, rgba(160,130,10,0.12) 0%, rgba(160,130,10,0.06) 100%); }
-        :root.light-mode .theme-emp  .ec-year { color: #7a5c00; }
-        :root.light-mode .theme-gen  .ec-top { background: linear-gradient(135deg, rgba(80,70,60,0.08) 0%, rgba(60,50,40,0.04) 100%); }
-        :root.light-mode .theme-gen  .ec-year { color: rgba(28,23,16,0.7); }
-        :root.light-mode .ec-tag { background: rgba(0,0,0,0.14); color: rgba(28,23,16,0.82); }
-        :root.light-mode .share-btn { background: rgba(0,0,0,0.07); color: rgba(28,23,16,0.55); border: none; }
-        :root.light-mode .share-btn:hover { background: rgba(0,0,0,0.14); color: rgba(28,23,16,0.9); }
-        :root.light-mode .ec-body { border-top-color: rgba(0,0,0,0.07); background: transparent; }
-
         * { margin:0; padding:0; box-sizing:border-box; }
         ::-webkit-scrollbar { width:3px; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius:10px; }
+        ::-webkit-scrollbar-thumb { background:var(--line); border-radius:10px; }
+        button { font-family:inherit; }
+        :focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
+        body { font-family:var(--disp); background:var(--bg); color:var(--text); min-height:100vh; padding:16px 14px 72px; display:flex; justify-content:center; align-items:flex-start; }
+        .container { width:100%; max-width:490px; display:flex; flex-direction:column; gap:14px; }
+        .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-        body {
-            font-family: 'Nunito', 'Crimson Pro', Georgia, sans-serif;
-            background: var(--bg);
-            background-image:
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201,169,110,0.12) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 40% at 0% 100%, rgba(80,40,120,0.08) 0%, transparent 60%);
-            color: var(--text);
-            min-height: 100vh;
-            padding: 20px 16px 80px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
+        /* Üst bar */
+        .app-header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 0 2px; }
+        .app-logo { font-weight:900; font-size:1.55rem; line-height:1; letter-spacing:-.02em; }
+        .app-tagline { font-size:.78rem; color:var(--muted); margin-top:4px; }
+        .hdr-actions { display:flex; align-items:center; gap:6px; }
+        .portal-back-btn { text-decoration:none; color:var(--text); font-size:.8rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px 0 8px; border-radius:9px; border:1px solid var(--line); }
+        .nav-btn, .icon-btn { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--text); display:grid; place-items:center; cursor:pointer; font-size:.8rem; transition:background .15s; }
+        .nav-btn:hover, .icon-btn:hover, .portal-back-btn:hover { background:var(--line); }
+        .nav-btn:active, .icon-btn:active { transform:scale(.94); }
 
-        .container {
-            width: 100%;
-            max-width: 490px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+        /* Paneller */
+        .glass-box { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 14px 16px; }
+        .cal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+        .nav-controls { display:flex; gap:6px; }
+        .month-display { font-weight:800; font-size:1.1rem; cursor:pointer; padding:6px 10px; border-radius:8px; }
+        .month-display::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; font-size:.6rem; margin-left:8px; color:var(--muted); }
+        .month-display:hover { background:var(--line); }
+        .weekdays, .days-grid { display:grid; grid-template-columns:repeat(7,1fr); }
+        .weekdays { margin-bottom:4px; text-align:center; }
+        .wd { font-size:.74rem; font-weight:600; color:var(--muted); padding:4px 0; }
+        .days-grid { gap:3px; }
+        .day { aspect-ratio:1; display:flex; align-items:center; justify-content:center; position:relative; border-radius:8px; font-size:1rem; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer; }
+        .day:nth-child(7n) { color:var(--war); }
+        .day:hover { background:var(--line); }
+        .day.today { box-shadow:inset 0 0 0 1.5px var(--accent2); }
+        .day.selected, .day.selected:nth-child(7n) { background:var(--text); color:var(--bg); }
+        .dots { position:absolute; bottom:4px; display:flex; gap:2px; }
+        .dot { width:4px; height:4px; border-radius:50%; }
+        .dot.official { background:var(--war); }
+        .dot.religious { background:var(--art); }
+        .date-picker { display:none; gap:6px; margin-bottom:12px; }
+        .date-picker.active { display:flex; }
+        .dp-input { min-width:0; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:8px 10px; border-radius:8px; font:inherit; font-size:.9rem; }
+        .dp-btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 16px; font-weight:700; cursor:pointer; }
+        .dp-btn:hover { filter:brightness(1.1); }
 
-        /* ─── HEADER ─── */
-        .app-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 0 5px;
-        }
-        .app-logo {
-            font-family: 'Nunito', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: 6px;
-            color: var(--accent);
-            text-transform: uppercase;
-        }
-        .app-tagline {
-            font-size: 0.7rem;
-            letter-spacing: 4px;
-            color: var(--muted);
-            text-transform: uppercase;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 300;
-        }
-        .portal-back-btn {
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 0.72rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 12px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            letter-spacing: 1px;
-            font-family: 'Nunito', sans-serif;
-            transition: all 0.2s;
-        }
-        .portal-back-btn:hover { color: var(--accent); border-color: rgba(201,169,110,0.3); }
+        /* Yaprak takvim */
+        .leaf { background:var(--paper); color:var(--ink); border-radius:4px; position:relative; overflow:hidden; transform-origin:50% 0; box-shadow:0 18px 30px -18px rgba(0,0,0,.7); }
+        .leaf.flip { animation:tear .5s cubic-bezier(.2,.8,.25,1); }
+        @keyframes tear { from { transform:perspective(900px) rotateX(-65deg); opacity:.3; } to { transform:none; opacity:1; } }
+        .leaf-band { position:relative; display:flex; justify-content:space-between; align-items:center; padding:14px 18px 11px; background:var(--ink); color:#fff; font-weight:800; font-size:1rem; }
+        .leaf.is-red .leaf-band { background:var(--red); }
+        .leaf-holes { position:absolute; left:50%; top:-9px; transform:translateX(-50%); display:flex; gap:90px; }
+        .leaf-holes i { width:18px; height:18px; border-radius:50%; background:var(--bg); }
+        .leaf-body { display:flex; justify-content:space-between; align-items:stretch; padding:10px 18px 4px; }
+        .hero-num { font-weight:900; font-size:min(34vw,9.5rem); line-height:.95; letter-spacing:-.045em; font-variant-numeric:tabular-nums; color:var(--ink); }
+        .leaf.is-red .hero-num { color:var(--red); }
+        .leaf-week { writing-mode:vertical-rl; transform:rotate(180deg); font-weight:800; font-size:1.6rem; line-height:1; color:#3b4148; }
+        .leaf.is-red .leaf-week { color:var(--red); }
+        .holiday-alert { margin:8px 18px 0; padding:9px 12px; border-left:4px solid; display:flex; align-items:center; gap:10px; font-weight:700; font-size:.9rem; }
+        .ha-off { background:#fbe9e7; color:#9c1f15; border-color:var(--red); }
+        .ha-rel { background:#efe9fb; color:#4b2a99; border-color:#7a52d6; }
+        .leaf-foot { position:relative; margin-top:16px; border-top:2px dashed var(--paper-line); padding:16px 18px 18px; }
+        .leaf-foot::before, .leaf-foot::after { content:''; position:absolute; top:-11px; width:20px; height:20px; border-radius:50%; background:var(--bg); }
+        .leaf-foot::before { left:-10px; }
+        .leaf-foot::after { right:-10px; }
+        .badges-row { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.84rem; font-weight:600; }
+        .info-badge { display:flex; align-items:center; gap:7px; color:#3b4148; }
+        .info-badge i { color:#8a9099; width:14px; text-align:center; }
+        .ib-count { color:#9c1f15; }
+        .daily-quote { font-family:var(--serif); font-style:italic; font-size:1.02rem; line-height:1.55; color:#4a5058; margin-top:12px; text-wrap:balance; }
 
-        /* ─── GLASS BOX ─── */
-        .glass-box {
-            background: var(--surface);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 22px;
-            position: relative;
-            overflow: hidden;
-        }
-        .glass-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 15%; width: 70%; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.4), transparent);
-        }
-
-        /* ─── CALENDAR HEADER ─── */
-        .cal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-        .nav-controls { display: flex; gap: 6px; }
-        .month-display {
-            font-family: 'Nunito', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--accent2);
-            cursor: pointer;
-            padding: 5px 12px;
-            border-radius: 10px;
-            letter-spacing: 2px;
-            transition: 0.2s;
-        }
-        .month-display:hover { background: rgba(255,255,255,0.05); }
-        .nav-btn {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            width: 34px; height: 34px;
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.8rem;
-        }
-        .nav-btn:hover { color: var(--accent); border-color: rgba(201,169,110,0.3); }
-        .nav-btn:active { transform: scale(0.92); }
-
-        /* ─── CALENDAR GRID ─── */
-        .weekdays {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .wd {
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 400;
-            color: var(--muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 0;
-        }
-        .days-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-        }
-        .day {
-            aspect-ratio: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            font-family: 'Crimson Pro', serif;
-            font-size: 1rem;
-            font-weight: 600;
-            position: relative;
-            cursor: pointer;
-            color: rgba(240,234,214,0.75);
-            transition: 0.15s;
-        }
-        .day:hover { background: rgba(255,255,255,0.06); color: var(--text); }
-        .day.today { color: var(--accent); font-weight: 700; }
-        .day.today::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            width: 4px; height: 4px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        .day.selected {
-            background: var(--accent);
-            color: #1a1200;
-            font-weight: 800;
-            box-shadow: 0 0 20px rgba(201,169,110,0.3);
-        }
-        .day.selected.today::after { background: #1a1200; }
-        .dots { display: flex; gap: 2px; position: absolute; bottom: 3px; }
-        .dot { width: 3px; height: 3px; border-radius: 50%; }
-        .dot.official { background: var(--war); }
-        .dot.religious { background: #a07de0; }
-
-        /* ─── DATE PICKER ─── */
-        .date-picker { display: none; gap: 5px; margin-bottom: 15px; justify-content: center; }
-        .date-picker.active { display: flex; animation: fadeUp 0.3s; }
-        .dp-input {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 7px 10px;
-            border-radius: 8px;
-            font-family: 'Crimson Pro', serif;
-            font-size: 0.95rem;
-            outline: none;
-        }
-        .dp-input:focus { border-color: rgba(201,169,110,0.4); }
-        .dp-btn {
-            background: var(--accent);
-            border: none;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 600;
-            color: #1a1200;
-            cursor: pointer;
-            letter-spacing: 1px;
-            transition: 0.2s;
-        }
-        .dp-btn:hover { filter: brightness(1.1); }
-
-        /* ─── DATE HERO ─── */
-        .date-hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 16px;
-        }
-        .hero-num {
-            font-family: 'Nunito', sans-serif;
-            font-size: 5.5rem;
-            font-weight: 900;
-            line-height: 0.85;
-            color: var(--accent);
-            letter-spacing: -2px;
-        }
-        .hero-full {
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-top: 8px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-        .badges-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .info-badge {
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 5px 10px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            border: 1px solid;
-        }
-        .ib-hijri  { background: rgba(74,190,158,0.08); color: var(--sci); border-color: rgba(74,190,158,0.2); }
-        .ib-count  { background: rgba(224,192,64,0.08); color: var(--emp); border-color: rgba(224,192,64,0.2); }
-        .ib-season { background: rgba(201,169,110,0.08); color: var(--accent); border-color: rgba(201,169,110,0.2); }
-        .ib-moon   { background: rgba(160,125,224,0.08); color: var(--art); border-color: rgba(160,125,224,0.2); }
-
-        /* ─── QUOTE ─── */
-        .daily-quote {
-            font-style: italic;
-            font-size: 1rem;
-            color: rgba(240,234,214,0.55);
-            margin-bottom: 18px;
-            padding: 12px 16px;
-            border-left: 2px solid rgba(201,169,110,0.3);
-            background: rgba(201,169,110,0.03);
-            border-radius: 0 8px 8px 0;
-            line-height: 1.5;
-            font-family: 'Nunito', sans-serif;
-        }
-
-        /* ─── HOLIDAY ALERT ─── */
-        .holiday-alert {
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 400;
-            font-size: 0.88rem;
-            letter-spacing: 1px;
-        }
-        .ha-off { background: rgba(224,92,92,0.08); color: #f0a0a0; border: 1px solid rgba(224,92,92,0.2); }
-        .ha-rel { background: rgba(160,125,224,0.08); color: #c8b0f0; border: 1px solid rgba(160,125,224,0.2); }
-
-        /* ─── SECTION TITLE & FILTERS ─── */
-        .section-title {
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 10px;
-            font-weight: 400;
-            letter-spacing: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .filter-row {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-            scrollbar-width: none;
-        }
+        /* Olaylar */
+        .events { padding:2px 2px 0; }
+        .ev-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+        .ev-title { display:flex; align-items:center; gap:8px; font-size:1.15rem; font-weight:800; }
+        .event-count-badge { font-size:.78rem; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:1px 8px; }
+        .ev-tools { display:flex; gap:6px; }
+        .tool-btn { height:34px; padding:0 11px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); font-size:.78rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+        .tool-btn:hover { background:var(--line); }
+        .tool-btn.is-active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .filter-row { display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
         .filter-row::-webkit-scrollbar { display:none; }
-        .filter-btn {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 400;
-            letter-spacing: 1.5px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-        .filter-btn.active {
-            background: var(--accent);
-            color: #1a1200;
-            border-color: transparent;
-            font-weight: 600;
-        }
-
-        /* ─── EVENT CARDS ─── */
-        .events-list {
-            max-height: 580px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-        /* ─── EVENT CARDS — KART TASARIMI ─── */
-        .events-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding-right: 2px;
-        }
-        .event-card {
-            position: relative;
-            padding: 0;
-            border-radius: 16px;
-            overflow: hidden;
-            transition: transform 0.25s, box-shadow 0.25s;
-            border: 1px solid rgba(255,255,255,0.07);
-            background: rgba(255,255,255,0.03);
-            opacity: 0;
-            animation: fadeUp 0.4s ease forwards;
-            display: flex;
-            flex-direction: column;
-            min-height: 130px;
-        }
-        @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-        .event-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
-
-        /* Kart üst şerit — renkli arka plan */
-        .ec-top {
-            padding: 11px 13px 9px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-        .ec-top-left { display: flex; flex-direction: column; gap: 5px; }
-        .ec-year {
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            font-size: 1.6rem;
-            line-height: 1;
-            letter-spacing: -0.5px;
-        }
-        .ec-tag {
-            font-family: 'Nunito', sans-serif;
-            font-size: 0.58rem;
-            font-weight: 800;
-            padding: 3px 7px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            background: rgba(255,255,255,0.12);
-            color: rgba(255,255,255,0.85);
-            border: none;
-            width: fit-content;
-        }
-        .ec-actions { display: flex; gap: 4px; align-items: flex-start; }
-        .share-btn {
-            background: rgba(255,255,255,0.1);
-            border: none;
-            color: rgba(255,255,255,0.6);
-            width: 26px; height: 26px;
-            border-radius: 7px;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            flex-shrink: 0;
-        }
-        .share-btn:hover { background: rgba(255,255,255,0.22); color: #fff; }
-
-        /* Kart alt metin alanı */
-        .ec-body {
-            padding: 10px 13px 12px;
-            flex: 1;
-            display: flex;
-            align-items: flex-start;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .ec-text {
-            font-size: 0.82rem;
-            font-weight: 500;
-            line-height: 1.5;
-            color: rgba(240,234,214,0.82);
-            font-family: 'Nunito', sans-serif;
-        }
-
-        /* CHECKBOX */
-        .custom-checkbox {
-            appearance: none; -webkit-appearance: none;
-            width: 18px; height: 18px; margin: 0;
-            border: 1.5px solid rgba(255,255,255,0.3);
-            border-radius: 5px;
-            background: rgba(0,0,0,0.2);
-            cursor: pointer;
-            position: relative;
-            transition: 0.2s;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .custom-checkbox:checked { background: var(--accent); border-color: var(--accent); }
-        .custom-checkbox:checked::after {
-            content: '\f00c';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            color: #1a1200;
-            font-size: 10px;
-            position: absolute;
-        }
-        .selection-mode .custom-checkbox { display: flex; }
-        .selection-mode .share-btn { display: none; }
-
-        /* ─── TEMA RENKLERİ — kart üst alan ─── */
-        .theme-war  .ec-top { background: linear-gradient(135deg, rgba(180,40,40,0.35) 0%, rgba(120,20,20,0.2) 100%); }
-        .theme-war  .ec-year { color: #ffaaaa; }
-
-        .theme-sci  .ec-top { background: linear-gradient(135deg, rgba(30,140,110,0.35) 0%, rgba(10,90,70,0.2) 100%); }
-        .theme-sci  .ec-year { color: #88e8cc; }
-
-        .theme-lit  .ec-top { background: linear-gradient(135deg, rgba(180,60,120,0.35) 0%, rgba(120,20,80,0.2) 100%); }
-        .theme-lit  .ec-year { color: #f8b0d8; }
-
-        .theme-art  .ec-top { background: linear-gradient(135deg, rgba(100,50,200,0.35) 0%, rgba(60,20,140,0.2) 100%); }
-        .theme-art  .ec-year { color: #ccc0ff; }
-
-        .theme-dis  .ec-top { background: linear-gradient(135deg, rgba(200,100,20,0.35) 0%, rgba(140,60,10,0.2) 100%); }
-        .theme-dis  .ec-year { color: #ffbb80; }
-
-        .theme-emp  .ec-top { background: linear-gradient(135deg, rgba(180,150,20,0.35) 0%, rgba(120,100,10,0.2) 100%); }
-        .theme-emp  .ec-year { color: #ffe080; }
-
-        .theme-gen  .ec-top { background: linear-gradient(135deg, rgba(80,80,100,0.25) 0%, rgba(40,40,60,0.15) 100%); }
-        .theme-gen  .ec-year { color: rgba(240,234,214,0.7); }
-
+        .filter-btn { border:1px solid var(--line); background:transparent; color:var(--muted); padding:6px 13px; border-radius:99px; font-size:.8rem; font-weight:600; white-space:nowrap; cursor:pointer; }
+        .filter-btn.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+        .events-list { display:flex; flex-direction:column; }
+        .event-card { --cat:var(--gen); display:grid; grid-template-columns:72px 1fr; gap:0 12px; padding:15px 0 17px; border-top:1px solid var(--line); }
+        .ec-year { font-weight:900; font-size:1.4rem; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--cat); overflow-wrap:anywhere; }
+        .ec-main { min-width:0; }
+        .ec-meta { display:flex; align-items:center; gap:8px; margin-bottom:5px; min-height:30px; }
+        .ec-tag { display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:700; color:var(--cat); }
+        .ec-tag-t { display:inline-block; text-transform:lowercase; }
+        .ec-tag-t::first-letter { text-transform:uppercase; }
+        .ec-text { font-family:var(--serif); font-size:1.02rem; line-height:1.55; }
+        .share-btn { margin-left:auto; width:30px; height:30px; border-radius:8px; border:0; background:transparent; color:var(--muted); cursor:pointer; display:grid; place-items:center; font-size:.85rem; }
+        .share-btn:hover { background:var(--line); color:var(--text); }
+        .theme-war { --cat:var(--war); } .theme-sci { --cat:var(--sci); } .theme-lit { --cat:var(--lit); }
+        .theme-art { --cat:var(--art); } .theme-dis { --cat:var(--dis); } .theme-emp { --cat:var(--emp); }
+        .custom-checkbox { appearance:none; -webkit-appearance:none; width:20px; height:20px; margin:0; border:1.5px solid var(--muted); border-radius:5px; background:transparent; cursor:pointer; position:relative; display:none; place-items:center; flex-shrink:0; }
+        .custom-checkbox:checked { background:var(--accent); border-color:var(--accent); }
+        .custom-checkbox:checked::after { content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900; color:#fff; font-size:10px; position:absolute; }
+        .selection-mode .custom-checkbox { display:grid; }
+        .selection-mode .share-btn { display:none; }
+        @media (prefers-reduced-motion:reduce) { .leaf.flip { animation:none; } }
         /* ─── MODAL ─── */
         #previewModal {
             position: fixed; top:0; left:0; width:100%; height:100%;
@@ -577,9 +163,9 @@
             position: relative;
         }
         .close-modal {
-            position: absolute; top:14px; right:14px;
+            position: absolute; top:14px; right:14px; z-index:5;
             background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             color: var(--muted);
             width: 32px; height: 32px;
             border-radius: 50%;
@@ -604,9 +190,10 @@
             width: 1080px; min-height: 1080px; max-height: 1350px; height: max-content;
             transform-origin: top left;
             pointer-events: none;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            padding: 80px 90px;
+            display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
+            padding: 0;
             box-sizing: border-box;
+            overflow: hidden;
         }
         
         /* ─── COLOR PICKER ─── */
@@ -667,7 +254,7 @@
             box-sizing: border-box;
             z-index: -1;
             overflow: hidden;
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             color: #1c1710;
         }
 
@@ -729,7 +316,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 0.7rem;
             color: rgba(28,23,16,0.5);
             letter-spacing: 2px;
@@ -740,7 +327,7 @@
         }
 
         .exp-main-title {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 5.8rem;
             font-weight: 900;
             line-height: 0.95;
@@ -766,7 +353,7 @@
             background: rgba(28,23,16,0.35);
         }
         .exp-title-deco-text {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 0.65rem;
             letter-spacing: 5px;
             color: rgba(28,23,16,0.45);
@@ -775,7 +362,7 @@
         }
 
         .exp-date-line {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-style: italic;
             font-size: 1.65rem;
             letter-spacing: 6px;
@@ -853,7 +440,7 @@
             border-right: 1px solid rgba(28,23,16,0.18);
         }
         .export-year {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-weight: 700;
             color: #1c1710;
             line-height: 1;
@@ -861,7 +448,7 @@
             letter-spacing: -1px;
         }
         .export-tag {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 0.78rem !important;
             font-weight: 700;
             letter-spacing: 2px;
@@ -872,7 +459,7 @@
             border-radius: 3px;
         }
         .export-text {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 1.45rem !important;
             line-height: 1.55;
             color: #1c1710;
@@ -1058,7 +645,7 @@
             text-align: center;
         }
         .exp-footer-name {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Nunito', sans-serif;
             font-size: 1.25rem;
             font-weight: 700;
             color: rgba(28,23,16,0.7);
@@ -1085,60 +672,323 @@
             opacity: 0.9;
         }
 
-        @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-        /* ─── THEME TOGGLE ─── */
-        .theme-toggle-btn {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: 0.25s;
-            font-size: 0.9rem;
-            position: absolute;
-            top: 10px; right: 0;
-        }
-        .theme-toggle-btn:hover { color: var(--accent); border-color: rgba(201,169,110,0.35); transform: rotate(20deg); }
-        :root.light-mode .theme-toggle-btn { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
 
-        /* ─── PWA INSTALL BUTTON ─── */
-        .install-btn {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            width: 36px; height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: 0.25s;
-            font-size: 0.9rem;
-            position: absolute;
-            top: 10px; left: 0;
-        }
-        .install-btn:hover { color: var(--accent); border-color: rgba(201,169,110,0.35); transform: translateY(-2px); }
-        :root.light-mode .install-btn { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
+        /* Modal uyumu */
+        .modal-content { background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+        .close-modal { border-radius:8px; }
+        .color-picker-title { font-family:var(--disp); font-size:.85rem; font-weight:600; letter-spacing:0; text-transform:none; }
+        .color-swatch.active { border-color:var(--text); }
 
-        /* ─── EVENT COUNT BADGE ─── */
-        .event-count-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--accent);
-            color: #1a1200;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 800;
-            font-size: 0.65rem;
-            min-width: 20px; height: 20px;
-            border-radius: 10px;
-            padding: 0 6px;
-            letter-spacing: 0;
-            line-height: 1;
-        }
+        /* ═════ AÇIK MAVİ TASARIM KATMANI ═════ */
+        body { background:linear-gradient(180deg,#dcedfc 0%,var(--bg) 220px); background-attachment:fixed; font-weight:500; -webkit-font-smoothing:antialiased; }
+        :root.dark-mode body { background:linear-gradient(180deg,#10253b 0%,var(--bg) 240px); }
+        .container { gap:16px; }
+        .app-logo { font-weight:900; font-size:1.7rem; letter-spacing:-.01em; background:linear-gradient(90deg,#1b74c9,#4db3ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        :root.dark-mode .app-logo { background:linear-gradient(90deg,#8cc8fa,#4aa3f0); -webkit-background-clip:text; background-clip:text; }
+        .app-tagline { font-weight:600; }
+        .portal-back-btn, .nav-btn, .icon-btn { background:var(--surface); border-color:var(--line); border-radius:12px; box-shadow:0 2px 6px -3px rgba(36,110,180,.25); color:var(--accent2); }
+        .portal-back-btn:hover, .nav-btn:hover, .icon-btn:hover { background:var(--accent-soft); }
+        .glass-box { border-radius:20px; padding:16px; box-shadow:var(--shadow); border-color:var(--line); }
+        .month-display { font-weight:900; font-size:1.15rem; border-radius:12px; color:var(--text); }
+        .month-display:hover { background:var(--accent-soft); }
+        .wd { font-weight:800; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; }
+        .day { border-radius:12px; font-weight:700; transition:background .15s, transform .1s; }
+        .day:hover { background:var(--accent-soft); }
+        .day:active { transform:scale(.94); }
+        .day.today { box-shadow:inset 0 0 0 2px var(--accent); color:var(--accent2); }
+        .day.selected, .day.selected:nth-child(7n) { background:linear-gradient(135deg,#4db3ff,#2f8fe6); color:#fff; box-shadow:0 6px 14px -6px rgba(47,143,230,.8); }
+        .dp-input { background:var(--accent-soft); border-radius:12px; font-weight:600; }
+        .dp-btn { background:linear-gradient(135deg,#4db3ff,#2f8fe6); border-radius:12px; font-weight:800; }
 
-        @media (max-width:380px) { .hero-num { font-size: 4rem; } }
+        .leaf { border-radius:22px; box-shadow:var(--shadow); border:1px solid var(--line); }
+        .leaf-band { background:linear-gradient(135deg,#4db3ff,#2679d1); padding:16px 22px 13px; font-weight:900; font-size:1.05rem; letter-spacing:.02em; }
+        .leaf.is-red .leaf-band { background:linear-gradient(135deg,#ff7b7f,#e5484d); }
+        .leaf-holes i { background:var(--bg); box-shadow:inset 0 2px 3px rgba(36,110,180,.25); }
+        .leaf-body { padding:12px 22px 4px; }
+        .hero-num { font-weight:900; letter-spacing:-.04em; color:var(--accent2); }
+        .leaf.is-red .hero-num { color:var(--red); }
+        .leaf-week { font-weight:900; color:var(--muted); }
+        .leaf.is-red .leaf-week { color:var(--red); }
+        .holiday-alert { border-radius:12px; border-left-width:5px; margin:8px 22px 0; }
+        .ha-off { background:#ffeceb; color:#a82a2e; }
+        .ha-rel { background:#efeaff; color:#4b2a99; }
+        :root.dark-mode .ha-off { background:#3a2230; color:#ffb4b0; }
+        :root.dark-mode .ha-rel { background:#2a2850; color:#cbbcff; }
+        .leaf-foot { border-top-color:var(--paper-line); padding:16px 22px 20px; }
+        .leaf-foot::before, .leaf-foot::after { background:var(--bg); }
+        .badges-row { gap:8px; }
+        .info-badge { color:var(--text); background:var(--accent-soft); border-radius:99px; padding:5px 11px; font-weight:700; }
+        .info-badge i { color:var(--accent); }
+        .ib-count { color:var(--accent2); }
+        .daily-quote { color:var(--muted); font-style:italic; font-weight:600; font-size:1rem; }
+
+        .ev-title { font-weight:900; font-size:1.2rem; }
+        .event-count-badge { background:var(--accent-soft); color:var(--accent2); border-color:transparent; font-weight:800; }
+        .tool-btn { background:var(--surface); border-radius:12px; color:var(--accent2); font-weight:800; box-shadow:0 2px 6px -3px rgba(36,110,180,.25); }
+        .tool-btn:hover { background:var(--accent-soft); }
+        .tool-btn.is-active { background:var(--accent); color:#fff; }
+        .filter-btn { background:var(--surface); font-weight:700; padding:7px 15px; }
+        .filter-btn:hover { background:var(--accent-soft); }
+        .filter-btn.active { background:linear-gradient(135deg,#4db3ff,#2f8fe6); color:#fff; border-color:transparent; box-shadow:0 6px 14px -8px rgba(47,143,230,.9); }
+        .events-list { gap:10px; }
+        .event-card { background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--cat); border-radius:16px; padding:14px 16px 16px 14px; grid-template-columns:68px 1fr; box-shadow:0 6px 16px -12px rgba(36,110,180,.45); }
+        .ec-year { font-weight:900; font-size:1.3rem; }
+        .ec-tag { font-weight:800; }
+        .ec-text { font-weight:500; line-height:1.6; font-size:.98rem; }
+        .share-btn:hover { background:var(--accent-soft); color:var(--accent2); }
+        .custom-checkbox:checked { background:var(--accent); border-color:var(--accent); }
+
+        .modal-content { border-radius:22px; }
+        .close-modal { background:var(--accent-soft); border:1px solid var(--line); color:var(--accent2); }
+        .close-modal:hover { background:var(--line); color:var(--text); }
+        ::-webkit-scrollbar-thumb { background:#b7d6f1; }
+        :focus-visible { outline-color:var(--accent); }
+
+        /* Kaynakça */
+        .ec-src { display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-size:.74rem; font-weight:800; color:var(--accent2); background:var(--accent-soft); border-radius:99px; padding:3px 10px; text-decoration:none; }
+        a.ec-src:hover { filter:brightness(.95); text-decoration:underline; }
+        .sources { background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:0 16px; }
+        .sources summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:15px 0; font-weight:900; font-size:1.05rem; color:var(--text); }
+        .sources summary::-webkit-details-marker { display:none; }
+        .sources summary > i:first-child { color:var(--accent); }
+        .sum-arrow { margin-left:auto; font-size:.7rem; color:var(--muted); transition:transform .2s; }
+        .sources[open] .sum-arrow { transform:rotate(180deg); }
+        .sources-list { list-style:none; display:flex; flex-direction:column; gap:12px; padding:2px 0 4px; border-top:1px solid var(--line); padding-top:14px; }
+        .sources-list li { display:flex; gap:12px; align-items:flex-start; font-size:.9rem; line-height:1.5; }
+        .sources-list li > i { width:32px; height:32px; flex-shrink:0; display:grid; place-items:center; border-radius:10px; background:var(--accent-soft); color:var(--accent2); font-size:.85rem; }
+        .sources-list li div { min-width:0; }
+        .sources-list li a, .sources-list li b { display:block; font-weight:800; color:var(--text); text-decoration:none; }
+        .sources-list li a { color:var(--accent2); }
+        .sources-list li a:hover { text-decoration:underline; }
+        .sources-list li span { display:block; color:var(--muted); font-weight:600; font-size:.82rem; }
+        .sources-note { font-size:.78rem; color:var(--muted); font-weight:600; padding:12px 0 16px; }
+
+        /* ═════ POSTER: MAVİ GAZETE TASARIMI ═════ */
+html body #exportCanvasArea, html body #previewCloneWrapper { font-family:'Nunito',sans-serif; color:#16324f; }
+        #exportCanvasArea { background-color:#eaf4fd; border-radius:0; }
+        #exportCanvasArea::before, #exportCanvasArea::after { display:none !important; }
+html body #exportCanvasArea .exp-paper, html body #previewCloneWrapper .exp-paper { position:absolute; inset:0; z-index:0; pointer-events:none;
+            background-image:
+              repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(36,110,180,0.05) 34px, rgba(36,110,180,0.05) 35px),
+              radial-gradient(rgba(36,110,180,0.08) 1px, transparent 1px);
+            background-size:100% 35px, 6px 6px; }
+html body #exportCanvasArea .exp-outer-border, html body #previewCloneWrapper .exp-outer-border { position:absolute; inset:18px; z-index:1; pointer-events:none; border:3px solid #16324f; border-radius:14px; }
+html body #exportCanvasArea .exp-inner-border, html body #previewCloneWrapper .exp-inner-border { position:absolute; inset:27px; z-index:1; pointer-events:none; border:1.5px solid #2f8fe6; border-radius:8px; }
+html body #exportCanvasArea .exp-inner-border2, html body #previewCloneWrapper .exp-inner-border2 { display:none; }
+
+html body #exportCanvasArea .exp-masthead, html body #previewCloneWrapper .exp-masthead { position:relative; z-index:2; display:flex; flex-direction:column; align-items:stretch; padding:50px 78px 0; }
+html body #exportCanvasArea .exp-pub-line, html body #previewCloneWrapper .exp-pub-line { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#5f7d9a; padding-bottom:10px; margin-bottom:14px; border-bottom:1.5px solid rgba(22,50,79,.25); }
+html body #exportCanvasArea .exp-head-row, html body #previewCloneWrapper .exp-head-row { display:flex; align-items:center; justify-content:space-between; gap:22px; }
+html body #exportCanvasArea .exp-logo-wrap, html body #previewCloneWrapper .exp-logo-wrap { width:128px; height:128px; flex-shrink:0; border-radius:50%; background:#fff; border:4px solid #2f8fe6; box-shadow:0 8px 18px -8px rgba(36,110,180,.6); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+html body #exportCanvasArea .export-logo, html body #previewCloneWrapper .export-logo { width:100%; height:100%; object-fit:cover; display:block; }
+html body #exportCanvasArea .exp-logo-fallback, html body #previewCloneWrapper .exp-logo-fallback { display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg,#4db3ff,#2679d1); color:#fff; font-weight:900; font-size:4.2rem; }
+html body #exportCanvasArea .exp-title-block, html body #previewCloneWrapper .exp-title-block { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; }
+html body #exportCanvasArea .exp-main-title, html body #previewCloneWrapper .exp-main-title { font-size:3.5rem; font-weight:900; line-height:1; letter-spacing:2px; white-space:nowrap; color:#16324f; text-align:center; margin:0 0 10px; text-shadow:none; }
+html body #exportCanvasArea .exp-main-title span, html body #previewCloneWrapper .exp-main-title span { color:#1b74c9; }
+html body #exportCanvasArea .exp-title-deco, html body #previewCloneWrapper .exp-title-deco { display:flex; align-items:center; gap:12px; width:100%; margin:0; }
+html body #exportCanvasArea .exp-title-deco-line, html body #previewCloneWrapper .exp-title-deco-line { flex:1; height:2px; background:#2f8fe6; opacity:.55; }
+html body #exportCanvasArea .exp-title-deco-text, html body #previewCloneWrapper .exp-title-deco-text { font-size:.78rem; font-weight:800; letter-spacing:3px; color:#5f7d9a; text-transform:uppercase; white-space:nowrap; }
+
+html body #exportCanvasArea .exp-leaf, html body #previewCloneWrapper .exp-leaf { width:176px; flex-shrink:0; background:#fff; border:1.5px solid #c9dff2; border-radius:18px; overflow:hidden; box-shadow:0 10px 22px -12px rgba(36,110,180,.55); text-align:center; }
+html body #exportCanvasArea .exp-leaf-band, html body #previewCloneWrapper .exp-leaf-band { display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:linear-gradient(135deg,#4db3ff,#2679d1); color:#fff; font-weight:900; font-size:.95rem; }
+html body #exportCanvasArea .exp-leaf-num, html body #previewCloneWrapper .exp-leaf-num { font-weight:900; font-size:4.6rem; line-height:1.02; color:#1b74c9; letter-spacing:-2px; padding-top:4px; }
+html body #exportCanvasArea .exp-leaf-week, html body #previewCloneWrapper .exp-leaf-week { font-weight:800; font-size:1.02rem; color:#5f7d9a; padding:0 0 10px; }
+
+html body #exportCanvasArea .exp-date-line, html body #previewCloneWrapper .exp-date-line { text-align:center; font-style:normal; font-weight:900; font-size:1.55rem; letter-spacing:5px; color:#16324f; margin:18px 0 12px; }
+html body #exportCanvasArea #expInfoBadges, html body #previewCloneWrapper #expInfoBadges { display:flex; gap:12px; justify-content:center; align-items:center; margin-bottom:16px; }
+html body #exportCanvasArea .exp-pill, html body #previewCloneWrapper .exp-pill { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid #c9dff2; border-radius:99px; padding:6px 16px; font-size:.98rem; font-weight:800; letter-spacing:.5px; color:#16324f; text-transform:none; }
+html body #exportCanvasArea .exp-pill i, html body #previewCloneWrapper .exp-pill i { color:#2f8fe6; }
+html body #exportCanvasArea .exp-rules, html body #previewCloneWrapper .exp-rules { width:100%; }
+html body #exportCanvasArea .exp-rule-thick, html body #previewCloneWrapper .exp-rule-thick { height:4px; background:#16324f; border-radius:2px; margin-bottom:3px; }
+html body #exportCanvasArea .exp-rule-thin, html body #previewCloneWrapper .exp-rule-thin { height:1.5px; background:#2f8fe6; opacity:.6; }
+
+        /* Olay kartları: tema değişkenleri */
+html body #exportCanvasArea .exp-theme-war, html body #previewCloneWrapper .exp-theme-war { --cat:#d9453f; --tint:rgba(217,69,63,.09); }
+html body #exportCanvasArea .exp-theme-sci, html body #previewCloneWrapper .exp-theme-sci { --cat:#12957a; --tint:rgba(18,149,122,.09); }
+html body #exportCanvasArea .exp-theme-lit, html body #previewCloneWrapper .exp-theme-lit { --cat:#d2467f; --tint:rgba(210,70,127,.09); }
+html body #exportCanvasArea .exp-theme-art, html body #previewCloneWrapper .exp-theme-art { --cat:#7a5ad6; --tint:rgba(122,90,214,.09); }
+html body #exportCanvasArea .exp-theme-dis, html body #previewCloneWrapper .exp-theme-dis { --cat:#e07b1a; --tint:rgba(224,123,26,.10); }
+html body #exportCanvasArea .exp-theme-emp, html body #previewCloneWrapper .exp-theme-emp { --cat:#b88a00; --tint:rgba(184,138,0,.10); }
+html body #exportCanvasArea .exp-theme-gen, html body #previewCloneWrapper .exp-theme-gen { --cat:#5f7d9a; --tint:rgba(95,125,154,.10); }
+html body #exportCanvasArea .export-card, html body #previewCloneWrapper .export-card { border-bottom-color:rgba(22,50,79,.15); }
+html body #exportCanvasArea .export-card .exp-strip, html body #previewCloneWrapper .export-card .exp-strip { background:var(--cat) !important; }
+html body #exportCanvasArea .export-card .export-year, html body #previewCloneWrapper .export-card .export-year { font-family:'Nunito',sans-serif; font-weight:900; color:var(--cat) !important; letter-spacing:-1px; }
+html body #exportCanvasArea .export-card .export-tag, html body #previewCloneWrapper .export-card .export-tag { font-family:'Nunito',sans-serif; font-weight:800; letter-spacing:1.5px; color:#fff !important; background:var(--cat) !important; border-radius:99px; }
+html body #exportCanvasArea .export-card .export-text, html body #previewCloneWrapper .export-card .export-text { font-family:'Nunito',sans-serif; font-weight:600; color:#16324f; line-height:1.55; }
+html body #exportCanvasArea .export-card .export-meta, html body #previewCloneWrapper .export-card .export-meta { border-right-color:rgba(22,50,79,.15); }
+
+        /* Kart modu */
+html body #exportCanvasArea .export-card.exp-card-x, html body #previewCloneWrapper .export-card.exp-card-x {}
+        #exportCanvasArea.card-mode .export-card, #previewCloneWrapper.card-mode .export-card { }
+        html body #exportCanvasArea.card-mode .export-card, html body #previewCloneWrapper.card-mode .export-card {
+            background:rgba(255,255,255,.92) !important; border:1.5px solid #c9dff2 !important; border-left:6px solid var(--cat) !important;
+            border-radius:16px !important; box-shadow:0 8px 16px -12px rgba(36,110,180,.6) !important; }
+        html body #exportCanvasArea.card-mode .export-meta, html body #previewCloneWrapper.card-mode .export-meta {
+            background:var(--tint) !important; border-bottom:1.5px solid #d3e5f5 !important; }
+        html body #exportCanvasArea.card-mode .export-text, html body #previewCloneWrapper.card-mode .export-text { background:transparent !important; }
+        /* Liste modu */
+        html body #exportCanvasArea.list-mode .export-card, html body #previewCloneWrapper.list-mode .export-card {
+            border-left:6px solid var(--cat) !important; padding-left:6px; background:rgba(255,255,255,.55) !important; border-radius:0 12px 12px 0 !important; margin-bottom:8px; border-bottom:none !important; }
+        /* Tek olay */
+html body #exportCanvasArea .export-card.single-mode, html body #previewCloneWrapper .export-card.single-mode { background:rgba(255,255,255,.92) !important; border-radius:22px !important; border:1.5px solid #c9dff2 !important; }
+
+        /* Altbilgi */
+html body #exportCanvasArea .exp-footer, html body #previewCloneWrapper .exp-footer { padding:12px 78px 46px; }
+html body #exportCanvasArea .exp-footer-inner, html body #previewCloneWrapper .exp-footer-inner { border-top:4px double rgba(22,50,79,.55); padding-top:14px; text-align:center; width:100%; }
+html body #exportCanvasArea .exp-footer-name, html body #previewCloneWrapper .exp-footer-name { font-weight:900; font-size:1.3rem; letter-spacing:8px; text-transform:uppercase; color:#1b74c9; }
+html body #exportCanvasArea .exp-footer-name::before, html body #exportCanvasArea .exp-footer-name::after, html body #previewCloneWrapper .exp-footer-name::before, html body #previewCloneWrapper .exp-footer-name::after { content:"✦"; font-size:.75rem; opacity:.6; margin:0 14px; }
+html body #exportCanvasArea .exp-footer-sub, html body #previewCloneWrapper .exp-footer-sub { font-size:.8rem; font-weight:800; letter-spacing:4px; color:#5f7d9a; margin-top:6px; text-transform:uppercase; }
+html body #exportCanvasArea .exp-footer-src, html body #previewCloneWrapper .exp-footer-src { font-size:.74rem; font-weight:700; letter-spacing:1.5px; color:#7d98b3; margin-top:6px; }
+
+        html body #exportCanvasArea.card-mode #exportCardsContainer, html body #previewCloneWrapper.card-mode #exportCardsContainer { padding:18px 78px 14px !important; gap:16px !important; }
+        html body #exportCanvasArea.list-mode #exportCardsContainer, html body #previewCloneWrapper.list-mode #exportCardsContainer { padding:14px 78px 8px !important; }
+        html body #exportCanvasArea.list-mode .export-year, html body #previewCloneWrapper.list-mode .export-year { text-align:left; }
+
+        html body #exportCanvasArea.list-mode .exp-strip, html body #previewCloneWrapper.list-mode .exp-strip { display:none !important; }
+        html body #exportCanvasArea .export-tag, html body #previewCloneWrapper .export-tag { white-space:nowrap; }
+        html body #exportCanvasArea.list-mode .export-card, html body #previewCloneWrapper.list-mode .export-card { grid-template-columns:200px 1fr !important; }
+
+        /* ═════ TASARIM 2: GAZETE ═════ */
+html body #exportCanvasArea.ds-news .exp-paper, html body #previewCloneWrapper.ds-news .exp-paper { background-image:radial-gradient(rgba(60,40,10,0.09) 1px, transparent 1px), repeating-linear-gradient(0deg, transparent, transparent 41px, rgba(60,40,10,0.05) 41px, rgba(60,40,10,0.05) 42px) !important; background-size:5px 5px, 100% 42px !important; }
+html body #exportCanvasArea.ds-news .exp-outer-border, html body #previewCloneWrapper.ds-news .exp-outer-border { border:6px double #1c1710 !important; border-radius:0 !important; inset:16px !important; }
+html body #exportCanvasArea.ds-news .exp-inner-border, html body #previewCloneWrapper.ds-news .exp-inner-border { border:1px solid rgba(28,23,16,.55) !important; border-radius:0 !important; inset:30px !important; }
+html body #exportCanvasArea.ds-news .exp-pub-line, html body #previewCloneWrapper.ds-news .exp-pub-line { color:#1c1710 !important; border-bottom:none !important; border-top:1.5px solid #1c1710; border-bottom:1.5px solid #1c1710 !important; padding:7px 0 !important; margin-bottom:18px !important; font-weight:800 !important; }
+html body #exportCanvasArea.ds-news .exp-logo-wrap, html body #previewCloneWrapper.ds-news .exp-logo-wrap { border-radius:4px !important; border:3px solid #1c1710 !important; box-shadow:none !important; background:#fff !important; }
+html body #exportCanvasArea.ds-news .exp-logo-fallback, html body #previewCloneWrapper.ds-news .exp-logo-fallback { background:#1c1710 !important; color:#f4edd8 !important; }
+html body #exportCanvasArea.ds-news .exp-main-title, html body #previewCloneWrapper.ds-news .exp-main-title { font-size:3.5rem !important; font-weight:900 !important; letter-spacing:3px !important; color:#1c1710 !important; margin-bottom:8px !important; }
+html body #exportCanvasArea.ds-news .exp-main-title span, html body #previewCloneWrapper.ds-news .exp-main-title span { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-title-deco-line, html body #previewCloneWrapper.ds-news .exp-title-deco-line { height:3px !important; background:#1c1710 !important; opacity:1 !important; }
+html body #exportCanvasArea.ds-news .exp-title-deco-text, html body #previewCloneWrapper.ds-news .exp-title-deco-text { color:#1c1710 !important; font-weight:800 !important; letter-spacing:4px !important; }
+html body #exportCanvasArea.ds-news .exp-leaf, html body #previewCloneWrapper.ds-news .exp-leaf { background:transparent !important; border:3px solid #1c1710 !important; border-radius:0 !important; box-shadow:none !important; width:170px !important; }
+html body #exportCanvasArea.ds-news .exp-leaf-band, html body #previewCloneWrapper.ds-news .exp-leaf-band { background:#1c1710 !important; color:#f4edd8 !important; letter-spacing:1px; }
+html body #exportCanvasArea.ds-news .exp-leaf-num, html body #previewCloneWrapper.ds-news .exp-leaf-num { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-leaf-week, html body #previewCloneWrapper.ds-news .exp-leaf-week { color:#1c1710 !important; text-transform:uppercase; letter-spacing:2px; font-size:.9rem !important; }
+html body #exportCanvasArea.ds-news .exp-date-line, html body #previewCloneWrapper.ds-news .exp-date-line { border-top:1.5px solid #1c1710; border-bottom:1.5px solid #1c1710; padding:9px 0; margin:20px 0 14px !important; color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-pill, html body #previewCloneWrapper.ds-news .exp-pill { background:transparent !important; border:none !important; border-radius:0 !important; padding:0 !important; text-transform:uppercase !important; letter-spacing:2.5px !important; font-size:.9rem !important; color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-pill i, html body #previewCloneWrapper.ds-news .exp-pill i { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-pill + .exp-pill::before, html body #previewCloneWrapper.ds-news .exp-pill + .exp-pill::before { content:"◆"; font-size:.55rem; margin-right:14px; vertical-align:middle; }
+html body #exportCanvasArea.ds-news #expInfoBadges, html body #previewCloneWrapper.ds-news #expInfoBadges { gap:14px !important; }
+html body #exportCanvasArea.ds-news .exp-rule-thick, html body #previewCloneWrapper.ds-news .exp-rule-thick { background:#1c1710 !important; border-radius:0 !important; height:5px !important; }
+html body #exportCanvasArea.ds-news .exp-rule-thin, html body #previewCloneWrapper.ds-news .exp-rule-thin { background:#1c1710 !important; opacity:1 !important; }
+html body #exportCanvasArea.ds-news .export-card .export-year, html body #previewCloneWrapper.ds-news .export-card .export-year { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .export-card .export-tag, html body #previewCloneWrapper.ds-news .export-card .export-tag { background:#1c1710 !important; color:#f4edd8 !important; border-radius:2px !important; }
+html body #exportCanvasArea.ds-news .export-card .export-text, html body #previewCloneWrapper.ds-news .export-card .export-text { color:#1c1710 !important; font-weight:600 !important; }
+html body #exportCanvasArea.ds-news .export-card .exp-strip, html body #previewCloneWrapper.ds-news .export-card .exp-strip { background:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-footer-inner, html body #previewCloneWrapper.ds-news .exp-footer-inner { border-top:6px double #1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-footer-name, html body #previewCloneWrapper.ds-news .exp-footer-name { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-footer-sub, html body #previewCloneWrapper.ds-news .exp-footer-sub { color:#1c1710 !important; }
+html body #exportCanvasArea.ds-news .exp-footer-src, html body #previewCloneWrapper.ds-news .exp-footer-src { color:rgba(28,23,16,.65) !important; }
+        html body #exportCanvasArea.ds-news.card-mode .export-card, html body #previewCloneWrapper.ds-news.card-mode .export-card {
+            background:transparent !important; border:1px solid rgba(28,23,16,.4) !important; border-top:5px solid #1c1710 !important; border-radius:0 !important; box-shadow:none !important; }
+        html body #exportCanvasArea.ds-news.card-mode .export-meta, html body #previewCloneWrapper.ds-news.card-mode .export-meta {
+            background:transparent !important; border-bottom:1px solid rgba(28,23,16,.4) !important; }
+        html body #exportCanvasArea.ds-news.list-mode .export-card, html body #previewCloneWrapper.ds-news.list-mode .export-card {
+            background:transparent !important; border-left:none !important; border-radius:0 !important; padding-left:0 !important; margin-bottom:0 !important; border-bottom:1.5px solid rgba(28,23,16,.4) !important; }
+        html body #exportCanvasArea.ds-news .export-card.single-mode, html body #previewCloneWrapper.ds-news .export-card.single-mode {
+            background:transparent !important; border-radius:0 !important; border:none !important; border-top:5px solid #1c1710 !important; border-bottom:5px solid #1c1710 !important; }
+
+        /* ═════ YENİ MODERN POSTER TASARIMI ═════ */
+        html body #exportCanvasArea.ds-modern .exp-paper, html body #previewCloneWrapper.ds-modern .exp-paper {
+            background-image:
+              radial-gradient(circle at 8% 6%, rgba(77,179,255,.38), transparent 36%),
+              radial-gradient(circle at 96% 40%, rgba(122,90,214,.10), transparent 30%),
+              radial-gradient(circle at 90% 98%, rgba(47,143,230,.30), transparent 40%),
+              radial-gradient(rgba(36,110,180,.11) 1.4px, transparent 1.7px) !important;
+            background-size:100% 100%, 100% 100%, 100% 100%, 24px 24px !important; }
+        html body #exportCanvasArea.ds-modern .exp-outer-border, html body #previewCloneWrapper.ds-modern .exp-outer-border { border:4px solid #16324f; border-radius:34px; inset:18px; }
+        html body #exportCanvasArea.ds-modern .exp-inner-border, html body #previewCloneWrapper.ds-modern .exp-inner-border { border:2px solid #4db3ff; border-radius:26px; inset:30px; }
+        html body #exportCanvasArea.ds-modern .exp-masthead, html body #previewCloneWrapper.ds-modern .exp-masthead { padding:68px 80px 0; }
+        html body #exportCanvasArea.ds-modern .exp-logo-wrap, html body #previewCloneWrapper.ds-modern .exp-logo-wrap { width:140px; height:140px; border:5px solid #2f8fe6; box-shadow:0 0 0 9px rgba(255,255,255,.75), 0 14px 26px -10px rgba(36,110,180,.7); }
+        html body #exportCanvasArea.ds-modern .exp-main-title, html body #previewCloneWrapper.ds-modern .exp-main-title { font-size:3.5rem; letter-spacing:1px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; gap:14px; }
+        html body #exportCanvasArea.ds-modern .exp-main-title span, html body #previewCloneWrapper.ds-modern .exp-main-title span {
+            color:#fff; background:linear-gradient(135deg,#4db3ff 0%,#1b74c9 100%); padding:4px 16px 6px; border-radius:16px; box-shadow:0 10px 18px -8px rgba(27,116,201,.8); }
+        html body #exportCanvasArea.ds-modern .exp-title-deco-line, html body #previewCloneWrapper.ds-modern .exp-title-deco-line { height:3px; border-radius:2px; background:linear-gradient(90deg,transparent,#2f8fe6); opacity:1; }
+        html body #exportCanvasArea.ds-modern .exp-title-deco-line:last-child, html body #previewCloneWrapper.ds-modern .exp-title-deco-line:last-child { background:linear-gradient(90deg,#2f8fe6,transparent); }
+        html body #exportCanvasArea.ds-modern .exp-title-deco-text, html body #previewCloneWrapper.ds-modern .exp-title-deco-text { color:#2f8fe6; font-size:1rem; letter-spacing:8px; }
+        html body #exportCanvasArea.ds-modern .exp-leaf, html body #previewCloneWrapper.ds-modern .exp-leaf { width:184px; border:2px solid #bcdcf6; border-radius:22px; box-shadow:0 16px 28px -14px rgba(27,116,201,.7); }
+        html body #exportCanvasArea.ds-modern .exp-leaf-band, html body #previewCloneWrapper.ds-modern .exp-leaf-band { padding:10px 16px; font-size:1rem; letter-spacing:.5px; }
+        html body #exportCanvasArea.ds-modern .exp-date-line, html body #previewCloneWrapper.ds-modern .exp-date-line { margin:26px 0 16px; font-size:1.6rem; letter-spacing:6px; }
+        html body #exportCanvasArea.ds-modern #expInfoBadges, html body #previewCloneWrapper.ds-modern #expInfoBadges { margin-top:26px; }
+        html body #exportCanvasArea.ds-modern .exp-pill, html body #previewCloneWrapper.ds-modern .exp-pill { border:2px solid #bcdcf6; padding:8px 20px; box-shadow:0 8px 16px -10px rgba(36,110,180,.6); }
+        html body #exportCanvasArea.ds-modern .exp-rule-thick, html body #previewCloneWrapper.ds-modern .exp-rule-thick { height:5px; background:linear-gradient(90deg,#16324f,#2f8fe6,#16324f); }
+        html body #exportCanvasArea.ds-modern .exp-rule-thin, html body #previewCloneWrapper.ds-modern .exp-rule-thin { display:none; }
+
+        /* Kartlar: renkli üst/sol şerit, yumuşak gölge */
+        html body #exportCanvasArea.ds-modern .export-card, html body #previewCloneWrapper.ds-modern .export-card {
+            background:#fff !important; border:none !important; border-left:none !important; border-radius:24px !important; overflow:hidden;
+            box-shadow:0 18px 30px -18px rgba(27,116,201,.65), 0 0 0 1.5px rgba(188,220,246,.9) !important; }
+        html body #exportCanvasArea.ds-modern .export-card .exp-strip, html body #previewCloneWrapper.ds-modern .export-card .exp-strip { display:block !important; }
+        html body #exportCanvasArea.ds-modern.card-mode .export-card .exp-strip, html body #previewCloneWrapper.ds-modern.card-mode .export-card .exp-strip { left:0; right:0; top:0; bottom:auto; width:auto; height:10px; border-radius:0; }
+        html body #exportCanvasArea.ds-modern.list-mode .export-card, html body #previewCloneWrapper.ds-modern.list-mode .export-card { margin-bottom:16px; padding-left:14px !important; }
+        html body #exportCanvasArea.ds-modern.list-mode .export-card .exp-strip, html body #previewCloneWrapper.ds-modern.list-mode .export-card .exp-strip { left:0; top:0; bottom:0; width:12px; height:auto; border-radius:0; }
+        html body #exportCanvasArea.ds-modern .export-meta, html body #previewCloneWrapper.ds-modern .export-meta { background:linear-gradient(135deg,var(--tint),rgba(255,255,255,0)) !important; }
+        html body #exportCanvasArea.ds-modern.card-mode .export-meta, html body #previewCloneWrapper.ds-modern.card-mode .export-meta { padding-top:calc(var(--mp,20px) + 8px) !important; border-bottom:1.5px dashed #cfe3f6 !important; }
+        html body #exportCanvasArea.ds-modern .export-card .export-tag, html body #previewCloneWrapper.ds-modern .export-card .export-tag { box-shadow:0 6px 12px -6px var(--cat); }
+        html body #exportCanvasArea.ds-modern .export-card .export-year, html body #previewCloneWrapper.ds-modern .export-card .export-year { font-weight:900; }
+
+        /* Altbilgi */
+        html body #exportCanvasArea.ds-modern .exp-footer-inner, html body #previewCloneWrapper.ds-modern .exp-footer-inner { border-top:none; padding-top:6px; }
+        html body #exportCanvasArea.ds-modern .exp-footer-inner::before, html body #previewCloneWrapper.ds-modern .exp-footer-inner::before { content:""; display:block; height:5px; border-radius:3px; margin-bottom:18px; background:linear-gradient(90deg,transparent,#2f8fe6,#16324f,#2f8fe6,transparent); }
+        html body #exportCanvasArea.ds-modern .exp-footer-name, html body #previewCloneWrapper.ds-modern .exp-footer-name { font-size:1.45rem; letter-spacing:12px; }
+        html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWrapper.ds-modern .exp-footer-src { margin-top:10px; font-size:.78rem; }
+
+        /* ═════ POSTER ŞABLONLARI: TEMA + BOYUT ═════ */
+html body #exportCanvasArea.ds-modern, html body #previewCloneWrapper.ds-modern { --ink:#16324f;--a1:#1b74c9;--a2:#2f8fe6;--a3:#4db3ff;--g1:rgba(77,179,255,.38);--g2:rgba(47,143,230,.30);--dot:rgba(36,110,180,.11);--mut:#7d98b3;--ln:#bcdcf6; }
+html body #exportCanvasArea.ds-modern.th-sunset, html body #previewCloneWrapper.ds-modern.th-sunset { --ink:#4a1d2e;--a1:#d9453f;--a2:#f08a3c;--a3:#ffb347;--g1:rgba(255,179,71,.42);--g2:rgba(240,90,90,.28);--dot:rgba(200,100,40,.12);--mut:#a58a7a;--ln:#f6d5b8; }
+html body #exportCanvasArea.ds-modern.th-emerald, html body #previewCloneWrapper.ds-modern.th-emerald { --ink:#0f3b33;--a1:#0f8a6d;--a2:#1fb58f;--a3:#5fd6b3;--g1:rgba(95,214,179,.40);--g2:rgba(31,181,143,.28);--dot:rgba(15,138,109,.12);--mut:#6f9a8e;--ln:#bfe8d9; }
+html body #exportCanvasArea.ds-modern.th-night, html body #previewCloneWrapper.ds-modern.th-night { --ink:#1d2150;--a1:#3d47a8;--a2:#5a66c9;--a3:#8e97e6;--g1:rgba(142,151,230,.40);--g2:rgba(90,102,201,.28);--dot:rgba(61,71,168,.12);--mut:#555a85;--ln:#c9cdf0; }
+html body #exportCanvasArea.ds-modern .exp-paper, html body #previewCloneWrapper.ds-modern .exp-paper { background-image:radial-gradient(circle at 8% 6%,var(--g1),transparent 36%),radial-gradient(circle at 96% 40%,rgba(122,90,214,.10),transparent 30%),radial-gradient(circle at 90% 98%,var(--g2),transparent 40%),radial-gradient(var(--dot) 1.4px,transparent 1.7px) !important; }
+html body #exportCanvasArea.ds-modern .exp-outer-border, html body #previewCloneWrapper.ds-modern .exp-outer-border { border-color:var(--ink); }
+html body #exportCanvasArea.ds-modern .exp-inner-border, html body #previewCloneWrapper.ds-modern .exp-inner-border { border-color:var(--a3); }
+html body #exportCanvasArea.ds-modern .exp-main-title, html body #previewCloneWrapper.ds-modern .exp-main-title { color:var(--ink); }
+html body #exportCanvasArea.ds-modern .exp-main-title span, html body #previewCloneWrapper.ds-modern .exp-main-title span { background:linear-gradient(135deg,var(--a3),var(--a1));color:#fff; }
+html body #exportCanvasArea.ds-modern .exp-title-deco-line, html body #previewCloneWrapper.ds-modern .exp-title-deco-line { background:linear-gradient(90deg,transparent,var(--a2)); }
+html body #exportCanvasArea.ds-modern .exp-title-deco-line:last-child, html body #previewCloneWrapper.ds-modern .exp-title-deco-line:last-child { background:linear-gradient(90deg,var(--a2),transparent); }
+html body #exportCanvasArea.ds-modern .exp-title-deco-text, html body #previewCloneWrapper.ds-modern .exp-title-deco-text { color:var(--a2); }
+html body #exportCanvasArea.ds-modern .exp-leaf, html body #previewCloneWrapper.ds-modern .exp-leaf { border-color:var(--ln); }
+html body #exportCanvasArea.ds-modern .exp-leaf-band, html body #previewCloneWrapper.ds-modern .exp-leaf-band { background:linear-gradient(135deg,var(--a3),var(--a1)); }
+html body #exportCanvasArea.ds-modern .exp-leaf-num, html body #previewCloneWrapper.ds-modern .exp-leaf-num { color:var(--a1); }
+html body #exportCanvasArea.ds-modern .exp-pill, html body #previewCloneWrapper.ds-modern .exp-pill { border-color:var(--ln); }
+html body #exportCanvasArea.ds-modern .exp-pill i, html body #previewCloneWrapper.ds-modern .exp-pill i { color:var(--a2); }
+html body #exportCanvasArea.ds-modern .exp-rule-thick, html body #previewCloneWrapper.ds-modern .exp-rule-thick { background:linear-gradient(90deg,var(--ink),var(--a2),var(--ink)); }
+html body #exportCanvasArea.ds-modern .export-card, html body #previewCloneWrapper.ds-modern .export-card { box-shadow:0 18px 30px -18px rgba(0,0,0,.35), 0 0 0 1.5px var(--ln) !important; }
+html body #exportCanvasArea.ds-modern .exp-footer-inner::before, html body #previewCloneWrapper.ds-modern .exp-footer-inner::before { background:linear-gradient(90deg,transparent,var(--a2),var(--ink),var(--a2),transparent); }
+html body #exportCanvasArea.ds-modern .exp-footer-name, html body #previewCloneWrapper.ds-modern .exp-footer-name { color:var(--a1); }
+html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWrapper.ds-modern .exp-footer-src { color:var(--mut); }
+
+        /* ═════ SABİT BOYUT 1080×1350 ═════ */
+        html body #exportCanvasArea, html body #previewCloneWrapper { width:1080px !important; height:1350px !important; min-height:1350px !important; max-height:1350px !important; }
+        html body #exportCanvasArea .exp-masthead, html body #previewCloneWrapper .exp-masthead, html body #exportCanvasArea .exp-footer, html body #previewCloneWrapper .exp-footer { flex-shrink:0; }
+        html body #exportCanvasArea #exportCardsContainer, html body #previewCloneWrapper #exportCardsContainer { justify-content:center; align-content:center !important; }
+        html body #exportCanvasArea .export-card, html body #previewCloneWrapper .export-card { flex-shrink:0; }
+
+        /* ═════ SİYAH YAZILAR (tüm temalar) ═════ */
+        html body #exportCanvasArea .exp-main-title, html body #previewCloneWrapper .exp-main-title, html body #exportCanvasArea .exp-title-deco-text, html body #previewCloneWrapper .exp-title-deco-text, html body #exportCanvasArea .exp-leaf-num, html body #previewCloneWrapper .exp-leaf-num, html body #exportCanvasArea .exp-leaf-week, html body #previewCloneWrapper .exp-leaf-week, html body #exportCanvasArea .exp-pill, html body #previewCloneWrapper .exp-pill, html body #exportCanvasArea .exp-date-line, html body #previewCloneWrapper .exp-date-line, html body #exportCanvasArea .export-card .export-text, html body #previewCloneWrapper .export-card .export-text, html body #exportCanvasArea .exp-footer-name, html body #previewCloneWrapper .exp-footer-name, html body #exportCanvasArea .exp-footer-src, html body #previewCloneWrapper .exp-footer-src { color:#000 !important; }
+        html body #exportCanvasArea .exp-main-title span, html body #previewCloneWrapper .exp-main-title span, html body #exportCanvasArea .exp-leaf-band, html body #previewCloneWrapper .exp-leaf-band { color:#fff !important; }
+        html body #exportCanvasArea.ds-news .exp-main-title span, html body #previewCloneWrapper.ds-news .exp-main-title span { color:#000 !important; }
+        html body #exportCanvasArea .exp-footer-url, html body #previewCloneWrapper .exp-footer-url { font-size:1.15rem; font-weight:900; letter-spacing:1px; color:#000; margin-top:8px; }
+        .ha-spe { background:#e3f1fd; color:#14558f; border-color:#2f8fe6; }
+        .dot.special { background:#2f8fe6; }
+        .kind-row { display:flex; gap:6px; margin-bottom:10px; }
+        .kind-btn { flex:1; padding:9px 4px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font-weight:800; font-size:.85rem; cursor:pointer; }
+        .kind-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .kind-msg { text-align:center; padding:28px 12px; color:var(--muted); font-weight:700; }
+        .kind-msg a { color:var(--accent2); }
+        .edit-box { width:100%; margin-bottom:14px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); }
+        .edit-box summary { padding:11px 12px; font-weight:800; cursor:pointer; }
+        .edit-row { display:block; padding:0 12px 12px; }
+        .edit-row span { display:block; font-weight:900; margin-bottom:4px; }
+        .edit-row textarea { width:100%; box-sizing:border-box; resize:vertical; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--text); font:600 16px/1.4 'Nunito',sans-serif; }
+        .edit-row button { margin-top:4px; border:none; background:none; padding:0; color:var(--accent2); font-weight:800; cursor:pointer; }
+        html body #exportCanvasArea #expSpecial, html body #previewCloneWrapper #expSpecial { text-align:center; font-weight:900; font-size:1.15rem; color:#000; margin:0 0 12px; }
+        html body #exportCanvasArea #expSpecial:empty, html body #previewCloneWrapper #expSpecial:empty { display:none; }
+        html body #exportCanvasArea .exp-footer-url, html body #previewCloneWrapper .exp-footer-url { display:flex; width:max-content; margin:10px auto 0; align-items:center; gap:12px; background:#fff; border:2px solid #c9dff2; border-radius:99px; padding:6px 22px 6px 8px; line-height:1.3; }
+        html body #exportCanvasArea .exp-footer-url img, html body #previewCloneWrapper .exp-footer-url img { width:52px; height:52px; border-radius:50%; object-fit:cover; display:block; }
+        html body #exportCanvasArea .exp-footer-url span, html body #previewCloneWrapper .exp-footer-url span { padding-left:6px; }
+        .tpl-row { display:flex; gap:6px; margin-bottom:12px; width:100%; }
+        .tpl-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; padding:7px 2px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--muted); font-size:.68rem; font-weight:800; cursor:pointer; transition:.15s; }
+        .tpl-btn i { width:26px; height:26px; border-radius:50%; display:block; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+        .tpl-btn.active { border-color:var(--accent); color:var(--text); }
     </style>
 </head>
 <body>
@@ -1159,8 +1009,26 @@
         </div>
 
         <div class="color-picker-container">
-            <div style="display:flex;gap:6px;margin-bottom:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:4px;">
-                <button id="previewCardBtn" onclick="setPreviewMode('card')" style="flex:1;padding:7px 10px;border-radius:7px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#1a1200;transition:0.2s;">
+            <div class="color-picker-title" style="margin-bottom:6px;">Tasarım</div>
+            <div style="display:flex;gap:6px;margin-bottom:12px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:4px;">
+                <button id="designNewsBtn" onclick="setDesign('news')" style="flex:1;padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:0.2s;background:transparent;color:var(--muted);">
+                    <i class="fas fa-newspaper" style="margin-right:6px;"></i>Gazete
+                </button>
+                <button id="designModernBtn" onclick="setDesign('modern')" style="flex:1;padding:8px 10px;border-radius:8px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:0.2s;background:var(--accent);color:#fff;">
+                    <i class="fas fa-wand-magic-sparkles" style="margin-right:6px;"></i>Modern
+                </button>
+            </div>
+            <div id="themeRow" style="width:100%;">
+                <div class="color-picker-title" style="margin-bottom:6px;text-align:center;">Şablon</div>
+                <div class="tpl-row">
+                    <button class="tpl-btn" data-th="blue" onclick="setTheme('blue')"><i style="background:linear-gradient(135deg,#4db3ff,#1b74c9)"></i>Mavi</button>
+                    <button class="tpl-btn" data-th="sunset" onclick="setTheme('sunset')"><i style="background:linear-gradient(135deg,#ffb347,#d9453f)"></i>Gün batımı</button>
+                    <button class="tpl-btn" data-th="emerald" onclick="setTheme('emerald')"><i style="background:linear-gradient(135deg,#5fd6b3,#0f8a6d)"></i>Zümrüt</button>
+                    <button class="tpl-btn" data-th="night" onclick="setTheme('night')"><i style="background:linear-gradient(135deg,#8e97e6,#1d2150)"></i>Gece</button>
+                </div>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:4px;">
+                <button id="previewCardBtn" onclick="setPreviewMode('card')" style="flex:1;padding:7px 10px;border-radius:7px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;transition:0.2s;">
                     <i class="fas fa-id-card" style="margin-right:5px;"></i>Kart
                 </button>
                 <button id="previewListBtn" onclick="setPreviewMode('list')" style="flex:1;padding:7px 10px;border-radius:7px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:transparent;color:var(--muted);transition:0.2s;">
@@ -1169,18 +1037,23 @@
             </div>
             <div class="color-picker-title">Arka Plan Rengi</div>
             <div class="color-swatches">
-                <div class="color-swatch active" style="background:#f4edd8" onclick="selectColor(this,'#f4edd8')"></div>
-                <div class="color-swatch" style="background:#f2e8cc" onclick="selectColor(this,'#f2e8cc')"></div>
-                <div class="color-swatch" style="background:#ece1c2" onclick="selectColor(this,'#ece1c2')"></div>
-                <div class="color-swatch" style="background:#e8d5b0" onclick="selectColor(this,'#e8d5b0')"></div>
-                <div class="color-swatch" style="background:#f7f2e4" onclick="selectColor(this,'#f7f2e4')"></div>
-                <div class="color-swatch" style="background:#faf5e8" onclick="selectColor(this,'#faf5e8')"></div>
-                <div class="color-swatch" style="background:#dfd0ac" onclick="selectColor(this,'#dfd0ac')"></div>
-                <div class="color-swatch" style="background:#e4dcc8" onclick="selectColor(this,'#e4dcc8')"></div>
-                <div class="color-swatch" style="background:#fff8ee" onclick="selectColor(this,'#fff8ee')"></div>
-                <div class="color-swatch" style="background:#d8ccb8" onclick="selectColor(this,'#d8ccb8')"></div>
+                <div class="color-swatch active" style="background:#eaf4fd" onclick="selectColor(this,'#eaf4fd')"></div>
+                <div class="color-swatch" style="background:#dcedfc" onclick="selectColor(this,'#dcedfc')"></div>
+                <div class="color-swatch" style="background:#f4f9ff" onclick="selectColor(this,'#f4f9ff')"></div>
+                <div class="color-swatch" style="background:#cfe6fa" onclick="selectColor(this,'#cfe6fa')"></div>
+                <div class="color-swatch" style="background:#ffffff" onclick="selectColor(this,'#ffffff')"></div>
+                <div class="color-swatch" style="background:#e3f1fd" onclick="selectColor(this,'#e3f1fd')"></div>
+                <div class="color-swatch" style="background:#d3e5f5" onclick="selectColor(this,'#d3e5f5')"></div>
+                <div class="color-swatch" style="background:#f0f7ff" onclick="selectColor(this,'#f0f7ff')"></div>
+                <div class="color-swatch" style="background:#f4edd8" onclick="selectColor(this,'#f4edd8')"></div>
+                <div class="color-swatch" style="background:#e9eef5" onclick="selectColor(this,'#e9eef5')"></div>
             </div>
         </div>
+
+        <details class="edit-box" id="editBox">
+            <summary><i class="fas fa-pen"></i> Metinleri düzenle</summary>
+            <div id="editList"></div>
+        </details>
 
         <button class="dp-btn" style="width:100%; padding:13px; font-size:1rem; border-radius:12px; letter-spacing:3px;" onclick="downloadCard()">
             <i class="fas fa-download" style="margin-right:8px;"></i> RESMİ İNDİR
@@ -1189,33 +1062,41 @@
 </div>
 
 <!-- GİZLİ EXPORT CANVAS -->
-<div id="exportCanvasArea">
+<div id="exportCanvasArea" class="ds-modern">
+    <div class="exp-paper"></div>
+    <div class="exp-outer-border"></div>
     <div class="exp-inner-border"></div>
-    <div class="exp-inner-border2"></div>
-    <img src="logo.png" class="export-logo-top-left" alt="" onerror="this.style.display='none'">
 
     <div class="exp-masthead">
-        <div class="exp-main-title">TARİHTE BUGÜN</div>
-        <div class="exp-title-deco">
-            <div class="exp-title-deco-line"></div>
-            <div class="exp-title-deco-text">Mugöl Takvim · Tarihî Arşiv</div>
-            <div class="exp-title-deco-line"></div>
-        </div>
-        <div class="exp-date-line" id="expDate">7 HAZİRAN 2026, PAZAR</div>
-        <div id="expInfoBadges" style="display:flex;gap:22px;justify-content:center;align-items:center;margin-bottom:18px;">
-            <div id="expSeasonBadge" style="display:flex;align-items:center;gap:7px;font-family:'Times New Roman',Times,serif;font-size:1.05rem;font-weight:700;letter-spacing:2.5px;color:rgba(28,23,16,0.8);text-transform:uppercase;"></div>
-            <div style="width:6px;height:6px;border-radius:50%;background:rgba(28,23,16,0.45);"></div>
-            <div id="expMoonBadge" style="display:flex;align-items:center;gap:7px;font-family:'Times New Roman',Times,serif;font-size:1.05rem;font-weight:700;letter-spacing:2.5px;color:rgba(28,23,16,0.8);text-transform:uppercase;"></div>
-            <div style="width:6px;height:6px;border-radius:50%;background:rgba(28,23,16,0.45);"></div>
-            <div id="expHijriBadge" style="display:flex;align-items:center;gap:7px;font-family:'Times New Roman',Times,serif;font-size:1.05rem;font-weight:700;letter-spacing:2.5px;color:rgba(28,23,16,0.8);text-transform:uppercase;"></div>
-        </div>
-        <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:0;">
-            <div style="width:100%;display:flex;align-items:center;gap:14px;">
-                <div style="flex:1;height:4px;background:#1c1710;"></div>
-                <span style="font-family:'Times New Roman',Times,serif;font-size:1.1rem;color:rgba(28,23,16,0.55);letter-spacing:6px;">✦ ✦ ✦</span>
-                <div style="flex:1;height:4px;background:#1c1710;"></div>
+        <div class="exp-head-row">
+            <div class="exp-logo-wrap">
+                <img src="logo.png" class="export-logo" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="exp-logo-fallback">M</div>
             </div>
-            <div style="width:100%;height:1.2px;background:rgba(28,23,16,0.4);margin-top:3px;"></div>
+            <div class="exp-title-block">
+                <div class="exp-main-title">TARİHTE <span>BUGÜN</span></div>
+                <div class="exp-title-deco">
+                    <div class="exp-title-deco-line"></div>
+                    <div class="exp-title-deco-text">✦ ✦ ✦</div>
+                    <div class="exp-title-deco-line"></div>
+                </div>
+            </div>
+            <div class="exp-leaf">
+                <div class="exp-leaf-band"><span id="expLeafMonth">Kasım</span><span id="expLeafYear">2026</span></div>
+                <div class="exp-leaf-num" id="expLeafNum">26</div>
+                <div class="exp-leaf-week" id="expLeafWeek">Perşembe</div>
+            </div>
+        </div>
+
+        <div id="expInfoBadges">
+            <div id="expSeasonBadge" class="exp-pill"></div>
+            <div id="expMoonBadge" class="exp-pill"></div>
+            <div id="expHijriBadge" class="exp-pill"></div>
+        </div>
+        <div id="expSpecial"></div>
+        <div class="exp-rules">
+            <div class="exp-rule-thick"></div>
+            <div class="exp-rule-thin"></div>
         </div>
     </div>
 
@@ -1223,28 +1104,31 @@
 
     <div class="exp-footer">
         <div class="exp-footer-inner">
-            <div class="exp-footer-name">Mugöl Takvim</div>
-            <div style="font-family:'Times New Roman',Times,serif;font-size:0.78rem;letter-spacing:5px;color:rgba(28,23,16,0.4);margin-top:6px;text-transform:uppercase;">Tarihte Bugün · Arşiv Baskısı</div>
+            <div class="exp-footer-name">MuGöl Takvim</div>
+            <div class="exp-footer-url">
+                <img src="https://mugol-portal.github.io/logo.png" crossorigin="anonymous" alt="" onerror="this.style.display='none'">
+                <span>mugol-portal.github.io</span>
+            </div>
+            <div class="exp-footer-src">Kaynak: Vikipedi (CC BY-SA 4.0)</div>
         </div>
     </div>
 </div>
 
 <!-- ANA UYGULAMA -->
 <div class="container">
-    <div class="app-header" style="position:relative;">
-        <button class="install-btn" onclick="installApp()" id="installBtn" title="Uygulamayı İndir">
-            <i class="fas fa-download"></i>
-        </button>
-        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Tema Değiştir">
-            <i class="fas fa-moon" id="themeIcon"></i>
-        </button>
-        <div class="app-logo">MuGöl</div>
-        <div class="app-tagline">Tarihte Bugün Takvimi</div>
-        <a href="https://mugol-portal.github.io" class="portal-back-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><polyline points="15 18 9 12 15 6"/></svg>
-            PORTAL
-        </a>
-    </div>
+    <header class="app-header">
+        <div class="app-brand">
+            <div class="app-logo">MuGöl</div>
+            <div class="app-tagline">Tarihte bugün takvimi</div>
+        </div>
+        <div class="hdr-actions">
+            <a href="https://mugol-portal.github.io" class="portal-back-btn" title="Portal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="15 18 9 12 15 6"/></svg>Portal
+            </a>
+            <button class="icon-btn install-btn" onclick="installApp()" id="installBtn" title="Uygulamayı indir"><i class="fas fa-download"></i></button>
+            <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Tema değiştir"><i class="fas fa-moon" id="themeIcon"></i></button>
+        </div>
+    </header>
 
     <!-- TAKVİM -->
     <div class="glass-box">
@@ -1273,58 +1157,69 @@
         <div class="weekdays">
             <div class="wd">Pzt</div><div class="wd">Sal</div><div class="wd">Çar</div>
             <div class="wd">Per</div><div class="wd">Cum</div>
-            <div class="wd" style="color:var(--war)">Cmt</div>
+            <div class="wd">Cmt</div>
             <div class="wd" style="color:var(--war)">Paz</div>
         </div>
         <div class="days-grid" id="calGrid"></div>
     </div>
 
-    <!-- TARİH DETAY -->
-    <div class="glass-box">
-        <div class="date-hero">
+    <!-- YAPRAK -->
+    <section class="leaf" id="leaf">
+        <div class="leaf-band">
+            <span id="dMonth">Haziran</span>
+            <span class="leaf-holes"><i></i><i></i></span>
+            <span id="dYear">2026</span>
+        </div>
+        <div class="leaf-body">
             <div class="hero-num" id="dNum">7</div>
-            <div class="hero-full" id="dFull">7 HAZİRAN 2026, PAZAR</div>
+            <div class="leaf-week" id="dWeek">Pazar</div>
+        </div>
+        <span class="sr-only" id="dFull">7 HAZİRAN 2026, PAZAR</span>
+        <div id="holidayArea"></div>
+        <div class="leaf-foot">
             <div class="badges-row">
                 <div class="info-badge ib-hijri"><i class="fas fa-mosque"></i> <span id="hijriText">--</span></div>
                 <div class="info-badge ib-count" id="countDisplay"><i class="fas fa-hourglass-half"></i> <span id="countText">--</span></div>
                 <div class="info-badge ib-season"><i id="seasonIcon" class="fas fa-sun"></i> <span id="seasonText">--</span></div>
                 <div class="info-badge ib-moon"><i id="moonIcon" class="fas fa-moon"></i> <span id="moonText">--</span></div>
             </div>
+            <p class="daily-quote" id="dailyQuote">Geçmişi hatırlamayanlar, onu bir kere daha yaşamak zorunda kalırlar.</p>
         </div>
+    </section>
 
-        <div class="daily-quote" id="dailyQuote">Geçmişi hatırlamayanlar, onu bir kere daha yaşamak zorunda kalırlar.</div>
-
-        <div id="holidayArea"></div>
-
-        <div class="sec-title">
-            <div class="section-title">
-                <span><i class="fas fa-scroll" style="color:var(--accent); margin-right:6px;"></i>TARİHTE BUGÜN <span class="event-count-badge" id="eventCountBadge">0</span></span>
-                <div style="display:flex; gap:6px;">
-                    <button id="multiDownloadBtn" onclick="toggleSelectionMode()" style="background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.25); color:var(--accent); cursor:pointer; font-family:'Nunito',sans-serif; font-size:0.68rem; letter-spacing:1.5px; padding:5px 10px; border-radius:6px; transition:0.2s;">
-                        <i class="fas fa-check-square"></i> SEÇ & İNDİR
-                    </button>
-                    <button id="cancelSelectionBtn" onclick="cancelSelectionMode()" style="display:none; background:rgba(224,92,92,0.1); border:1px solid rgba(224,92,92,0.25); color:var(--war); cursor:pointer; font-family:'Nunito',sans-serif; font-size:0.68rem; padding:5px 10px; border-radius:6px; transition:0.2s;">
-                        <i class="fas fa-times"></i>
-                    </button>
-                    <button onclick="copyContent()" style="background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted); cursor:pointer; font-size:0.78rem; padding:5px 10px; border-radius:6px; transition:0.2s;">
-                        <i class="far fa-copy"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="filter-row" id="filterRow">
-                <button class="filter-btn active" onclick="filterEvents('all')">Tümü</button>
-                <button class="filter-btn" onclick="filterEvents('empire')">Devlet</button>
-                <button class="filter-btn" onclick="filterEvents('war')">Savaş</button>
-                <button class="filter-btn" onclick="filterEvents('science')">Bilim</button>
-                <button class="filter-btn" onclick="filterEvents('art')">Sanat</button>
-                <button class="filter-btn" onclick="filterEvents('literature')">Edebiyat</button>
-                <button class="filter-btn" onclick="filterEvents('disaster')">Afet</button>
+    <!-- OLAYLAR -->
+    <section class="events">
+        <div class="ev-head">
+            <h2 class="ev-title">Tarihte bugün <span class="event-count-badge" id="eventCountBadge">0</span></h2>
+            <div class="ev-tools">
+                <button class="tool-btn" id="multiDownloadBtn" onclick="toggleSelectionMode()"><i class="fas fa-check-square"></i> Seç & indir</button>
+                <button class="tool-btn" id="cancelSelectionBtn" onclick="cancelSelectionMode()" style="display:none" title="Seçimi iptal et"><i class="fas fa-times"></i></button>
+                <button class="tool-btn" onclick="copyContent()" title="Listeyi kopyala"><i class="far fa-copy"></i></button>
             </div>
         </div>
-
+        <div class="kind-row">
+            <button class="kind-btn active" data-kind="events" onclick="setKind('events')">Olaylar</button>
+            <button class="kind-btn" data-kind="births" onclick="setKind('births')">Doğanlar</button>
+            <button class="kind-btn" data-kind="deaths" onclick="setKind('deaths')">Ölenler</button>
+        </div>
+        <div class="filter-row" id="filterRow">
+            <button class="filter-btn active" onclick="filterEvents('all')">Tümü</button>
+            <button class="filter-btn" onclick="filterEvents('empire')">Devlet</button>
+            <button class="filter-btn" onclick="filterEvents('war')">Savaş</button>
+            <button class="filter-btn" onclick="filterEvents('science')">Bilim</button>
+            <button class="filter-btn" onclick="filterEvents('art')">Sanat</button>
+            <button class="filter-btn" onclick="filterEvents('literature')">Edebiyat</button>
+            <button class="filter-btn" onclick="filterEvents('disaster')">Afet</button>
+        </div>
         <div class="events-list" id="historyList"></div>
-    </div>
+    </section>
+
+    <!-- KAYNAKÇA -->
+    <details class="sources" id="sourcesBox">
+        <summary><i class="fas fa-bookmark"></i> Kaynakça <i class="fas fa-chevron-down sum-arrow"></i></summary>
+        <ol class="sources-list" id="sourcesList"></ol>
+        <p class="sources-note">Olay metinleri Vikipedi'den otomatik alınır; önemli bilgileri ayrıca doğrulamanı öneririz.</p>
+    </details>
 </div>
 
 <script>
@@ -1357,12 +1252,45 @@
         '07-15':{n:'Demokrasi ve Milli Birlik',t:'official'},'08-30':{n:'Zafer Bayramı',t:'official'},
         '10-29':{n:'Cumhuriyet Bayramı',t:'official'}
     };
-    const variableHolidays2026 = {
-        '2026-03-20':{n:'Ramazan 1. Gün',t:'religious'},'2026-03-21':{n:'Ramazan 2. Gün',t:'religious'},
-        '2026-03-22':{n:'Ramazan 3. Gün',t:'religious'},'2026-05-27':{n:'Kurban 1. Gün',t:'religious'},
-        '2026-05-28':{n:'Kurban 2. Gün',t:'religious'},'2026-05-29':{n:'Kurban 3. Gün',t:'religious'},
-        '2026-05-30':{n:'Kurban 4. Gün',t:'religious'}
+    /* Tarihi her yıl değişen dinî günler (Diyanet) */
+    const dinîGunler = {
+        '2026-01-15':'Miraç Kandili','2026-02-02':'Berat Kandili','2026-02-19':'Ramazan Başlangıcı',
+        '2026-03-16':'Kadir Gecesi','2026-03-19':'Ramazan Bayramı Arifesi',
+        '2026-03-20':'Ramazan Bayramı 1. Gün','2026-03-21':'Ramazan Bayramı 2. Gün','2026-03-22':'Ramazan Bayramı 3. Gün',
+        '2026-05-26':'Kurban Bayramı Arifesi','2026-05-27':'Kurban Bayramı 1. Gün','2026-05-28':'Kurban Bayramı 2. Gün',
+        '2026-05-29':'Kurban Bayramı 3. Gün','2026-05-30':'Kurban Bayramı 4. Gün',
+        '2026-06-16':'Hicrî Yılbaşı','2026-06-25':'Aşure Günü','2026-08-24':'Mevlid Kandili',
+        '2026-12-10':'Regaib Kandili · Üç Ayların Başlangıcı',
+        '2027-01-04':'Miraç Kandili','2027-01-22':'Berat Kandili','2027-02-08':'Ramazan Başlangıcı',
+        '2027-03-05':'Kadir Gecesi','2027-03-08':'Ramazan Bayramı Arifesi',
+        '2027-03-09':'Ramazan Bayramı 1. Gün','2027-03-10':'Ramazan Bayramı 2. Gün','2027-03-11':'Ramazan Bayramı 3. Gün',
+        '2027-05-15':'Kurban Bayramı Arifesi','2027-05-16':'Kurban Bayramı 1. Gün','2027-05-17':'Kurban Bayramı 2. Gün',
+        '2027-05-18':'Kurban Bayramı 3. Gün','2027-05-19':'Kurban Bayramı 4. Gün',
+        '2027-06-06':'Hicrî Yılbaşı','2027-06-15':'Aşure Günü'
     };
+    /* Her yıl aynı tarihte anılan belirli günler (tatil değildir) */
+    const belirliGunler = {
+        '01-10':'Çalışan Gazeteciler Günü','02-14':'Sevgililer Günü','03-08':'Dünya Kadınlar Günü',
+        '03-12':'İstiklâl Marşı\'nın Kabulü','03-14':'Tıp Bayramı','03-18':'Çanakkale Zaferi ve Şehitleri Anma Günü',
+        '03-21':'Nevruz','03-22':'Dünya Su Günü','04-07':'Dünya Sağlık Günü','04-22':'Dünya Günü',
+        '06-05':'Dünya Çevre Günü','09-19':'Gaziler Günü','09-26':'Dil Bayramı','10-04':'Hayvanları Koruma Günü',
+        '10-05':'Dünya Öğretmenler Günü','10-13':'Ankara\'nın Başkent Oluşu','11-10':'Atatürk\'ü Anma Günü',
+        '11-20':'Dünya Çocuk Hakları Günü','11-24':'Öğretmenler Günü','11-25':'Kadına Yönelik Şiddete Karşı Mücadele Günü',
+        '12-03':'Dünya Engelliler Günü','12-05':'Kadın Hakları Günü','12-10':'Dünya İnsan Hakları Günü'
+    };
+
+    /* O güne ait tüm özel günler: {n:ad, t:'official'|'religious'|'special'} */
+    function getDayInfo(y,m,d) {
+        const sk=`${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const list=[];
+        if(fixedHolidays[sk]) list.push(fixedHolidays[sk]);
+        const din=dinîGunler[`${y}-${sk}`]; if(din) list.push({n:din,t:'religious'});
+        if(belirliGunler[sk]) list.push({n:belirliGunler[sk],t:'special'});
+        const wd=new Date(y,m,d).getDay();
+        if(m===4 && wd===0 && d>=8 && d<=14) list.push({n:'Anneler Günü',t:'special'});
+        if(m===5 && wd===0 && d>=15 && d<=21) list.push({n:'Babalar Günü',t:'special'});
+        return list;
+    }
 
     const offlineDB = {
         '06-07': [
@@ -1396,10 +1324,16 @@
     ];
 
     let cY=2026, cM=0;
-    let currentEvents=[], currentFilteredEvents=[], activeFilter='all';
+    let currentEvents=[], currentFilteredEvents=[], activeFilter='all', currentSrcDay=null;
+    let activeKind='events', dayEvents=[], loadToken=0, selectedDay=1;
+    const kisiCache={};
     let currentDownloadYear='', isSelectionMode=false;
-    let currentExportBgColor='#f4edd8';
+    let currentExportBgColor='#eaf4fd';
     let currentPreviewMode='card'; // 'card' or 'list'
+    let currentDesign='modern'; // 'modern' or 'news'
+    let currentTheme='blue';
+    const themeBg={blue:'#eaf4fd',sunset:'#fff3e6',emerald:'#e8f8f2',night:'#e8eaf8'};
+    const designDefaultBg={modern:'#eaf4fd', news:'#f4edd8'};
     const today = new Date();
 
     function init() {
@@ -1417,10 +1351,8 @@
         for(let d=1;d<=l.getDate();d++){
             const el=document.createElement('div');
             el.className='day'; el.innerText=d;
-            const sk=`${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-            const lk=`${cY}-${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-            let hType=fixedHolidays[sk]?.t||variableHolidays2026[lk]?.t;
-            if(hType) el.innerHTML+=`<div class="dots"><div class="dot ${hType==='official'?'official':'religious'}"></div></div>`;
+            const info=getDayInfo(cY,cM,d);
+            if(info.length) el.innerHTML+=`<div class="dots"><div class="dot ${info[0].t==='religious'?'religious':info[0].t}"></div></div>`;
             if(d===today.getDate()&&cM===today.getMonth()&&cY===today.getFullYear()) el.classList.add('today');
             el.onclick=()=>{
                 document.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));
@@ -1432,11 +1364,14 @@
 
     async function selDay(d) {
         cancelSelectionMode();
+        selectedDay=d; const token=++loadToken;
         const dateObj=new Date(cY,cM,d);
         const sk=`${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const lk=`${cY}-${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 
         document.getElementById('dNum').innerText=d;
+        document.getElementById('dMonth').innerText=mNames[cM];
+        document.getElementById('dYear').innerText=cY;
+        document.getElementById('dWeek').innerText=dNames[dateObj.getDay()];
         document.getElementById('dFull').innerText=`${d} ${mNames[cM].toUpperCase()} ${cY}, ${dNames[dateObj.getDay()].toUpperCase()}`;
 
         const dayOfYear=Math.floor((dateObj-new Date(dateObj.getFullYear(),0,0))/86400000);
@@ -1454,16 +1389,17 @@
         const season=getSeason(cM,d); document.getElementById('seasonText').innerText=season.name; document.getElementById('seasonIcon').className=season.icon;
 
         const ha=document.getElementById('holidayArea');
-        let hInfo=fixedHolidays[sk]||variableHolidays2026[lk];
-        if(hInfo){
-            let cls=hInfo.t==='official'?'ha-off':'ha-rel';
-            ha.innerHTML=`<div class="holiday-alert ${cls}"><i class="fas fa-flag"></i> <div>${hInfo.n}</div></div>`;
-        } else ha.innerHTML='';
+        const info=getDayInfo(cY,cM,d);
+        const lf=document.getElementById('leaf');
+        lf.classList.toggle('is-red',dateObj.getDay()===0||info.some(h=>h.t!=='special'));
+        lf.classList.remove('flip'); void lf.offsetWidth; lf.classList.add('flip');
+        const haStil={official:['ha-off','fa-flag'],religious:['ha-rel','fa-mosque'],special:['ha-spe','fa-star']};
+        ha.innerHTML=info.map(h=>`<div class="holiday-alert ${haStil[h.t][0]}"><i class="fas ${haStil[h.t][1]}"></i> <div>${h.n}</div></div>`).join('');
 
         const list=document.getElementById('historyList');
         list.innerHTML='<div style="text-align:center;opacity:0.4;padding:30px;font-family:Nunito,sans-serif;letter-spacing:2px;font-size:0.75rem;text-transform:uppercase;"><i class="fas fa-spinner fa-spin" style="font-size:1.4rem;color:var(--accent);display:block;margin-bottom:10px;"></i>Arşiv Taranıyor</div>';
 
-        let events=offlineDB[sk]?[...offlineDB[sk]]:[];
+        let events=offlineDB[sk]?offlineDB[sk].map(e=>({...e,s:'arsiv'})):[];
         try {
             const controller=new AbortController(); setTimeout(()=>controller.abort(),1200);
             const res=await fetch(`https://tr.wikipedia.org/api/rest_v1/feed/onthisday/events/${cM+1}/${d}`,{signal:controller.signal});
@@ -1475,62 +1411,137 @@
                     for(const [cat,words] of Object.entries(keywords)){
                         if(words.some(w=>txt.includes(w))){ category=cat; isRel=true; break; }
                     }
-                    if(isRel&&!events.some(e=>e.y==item.year)) events.push({y:item.year,t:item.text,c:category});
+                    if(isRel&&!events.some(e=>e.y==item.year)) events.push({y:item.year,t:item.text,c:category,s:'wiki'});
                 });
             }
         } catch(err){}
 
-        if(events.length===0) events.push({y:'BİLGİ',t:genFacts[d%genFacts.length],c:'general'});
+        if(events.length===0) events.push({y:'BİLGİ',t:genFacts[d%genFacts.length],c:'general',s:'arsiv'});
         events.sort((a,b)=>{ if(a.y==='BİLGİ') return 1; if(b.y==='BİLGİ') return -1; return a.y-b.y; });
-        currentEvents=events;
+        if(token!==loadToken) return;
+        dayEvents=events;
+        currentSrcDay={d:d,m:cM,y:cY};
+        showKind();
+    }
+
+    function setKind(k) {
+        activeKind=k;
+        document.querySelectorAll('.kind-btn').forEach(b=>b.classList.toggle('active',b.dataset.kind===k));
+        if(currentSrcDay && currentSrcDay.d===selectedDay && currentSrcDay.m===cM && currentSrcDay.y===cY){ loadToken++; showKind(); }
+        else selDay(selectedDay);
+    }
+
+    async function showKind() {
+        const token=loadToken, kind=activeKind, sd=currentSrcDay;
+        document.getElementById('filterRow').style.display=kind==='events'?'':'none';
+        document.querySelector('.ev-title').firstChild.textContent={events:'Tarihte bugün ',births:'Bugün doğanlar ',deaths:'Bugün ölenler '}[kind];
+        if(kind==='events'){ currentEvents=dayEvents; renderEventsDOM(); return; }
+        currentEvents=[];
+        const key=`${kind}-${sd.m}-${sd.d}`;
+        if(!kisiCache[key]){
+            try {
+                const controller=new AbortController(); const timer=setTimeout(()=>controller.abort(),8000);
+                const res=await fetch(`https://tr.wikipedia.org/api/rest_v1/feed/onthisday/${kind}/${sd.m+1}/${sd.d}`,{signal:controller.signal});
+                clearTimeout(timer);
+                if(!res.ok) throw new Error(res.status);
+                const data=await res.json();
+                kisiCache[key]=(data[kind]||[]).map(x=>({y:x.year,t:x.text,c:kind==='births'?'birth':'death',s:'wiki'})).sort((a,b)=>a.y-b.y);
+            } catch(err){ console.warn(err); }
+        }
+        if(token!==loadToken) return;
+        currentEvents=kisiCache[key]||[];
         renderEventsDOM();
+        if(!kisiCache[key]) document.getElementById('historyList').innerHTML=`<div class="kind-msg">Liste yüklenemedi. İnternet bağlantını kontrol edip tekrar dene veya <a href="${wikiDayUrl()}" target="_blank" rel="noopener">Vikipedi sayfasını aç</a>.</div>`;
+    }
+
+
+    /* ─── KAYNAKÇA ─── */
+    function wikiDayUrl(){
+        const sd=currentSrcDay||{d:new Date().getDate(),m:new Date().getMonth()};
+        return `https://tr.wikipedia.org/wiki/${sd.d}_${mNames[sd.m]}`;
+    }
+    function srcChip(e){
+        if(e.y==='BİLGİ') return '';
+        if(e.s==='wiki') return `<a class="ec-src" href="${wikiDayUrl()}" target="_blank" rel="noopener"><i class="fab fa-wikipedia-w"></i> Vikipedi</a>`;
+        return `<span class="ec-src"><i class="fas fa-book-open"></i> MuGöl Arşivi</span>`;
+    }
+    function renderSources(){
+        const box=document.getElementById('sourcesList'); if(!box) return;
+        const sd=currentSrcDay; if(!sd) return;
+        const dateTxt=`${sd.d} ${mNames[sd.m]}`;
+        const hasWiki=currentEvents.some(e=>e.s==='wiki');
+        const hasArsiv=currentEvents.some(e=>e.s==='arsiv');
+        let items=[];
+        if(hasWiki){
+            items.push(`<li><i class="fab fa-wikipedia-w"></i><div><a href="${wikiDayUrl()}" target="_blank" rel="noopener">Vikipedi — ${dateTxt}</a><span>Özgür ansiklopedi, "Tarihte bugün" olayları. Wikimedia REST API (onthisday) üzerinden alınır. Lisans: CC BY-SA 4.0.</span></div></li>`);
+        }
+        if(hasArsiv){
+            items.push(`<li><i class="fas fa-book-open"></i><div><b>MuGöl Arşivi</b><span>Uygulamaya yerleşik, elle derlenmiş olaylar ve genel bilgi notları.</span></div></li>`);
+        }
+        items.push(`<li><i class="fas fa-mosque"></i><div><b>Hicrî tarih</b><span>2026 için Diyanet ay başlangıçları, diğer yıllar için Ümmü\'l-Kura takvimi kullanılır; diğer yıllarda ±1 gün fark olabilir.</span></div></li>`);
+        items.push(`<li><i class="fas fa-moon"></i><div><b>Ay evresi ve mevsim</b><span>Yaklaşık hesaplamadır; kesin astronomik veri değildir.</span></div></li>`);
+        items.push(`<li><i class="fas fa-flag"></i><div><b>Resmî ve dinî günler</b><span>T.C. resmî tatil takvimi ve Diyanet İşleri Başkanlığı dinî gün takvimi esas alınmıştır.</span></div></li>`);
+        box.innerHTML=items.join('');
     }
 
     function renderEventsDOM() {
         const list=document.getElementById('historyList');
-        let filtered=activeFilter==='all'?currentEvents:currentEvents.filter(e=>e.c===activeFilter);
+        let filtered=(activeKind!=='events'||activeFilter==='all')?currentEvents:currentEvents.filter(e=>e.c===activeFilter);
         currentFilteredEvents=filtered;
         const badge = document.getElementById('eventCountBadge');
         if(badge) badge.innerText = filtered.length;
-        if(filtered.length===0){ list.innerHTML='<div style="text-align:center;opacity:0.4;padding:30px;font-family:Nunito,sans-serif;letter-spacing:2px;font-size:0.75rem;text-transform:uppercase;">Bu kategoride olay bulunamadı.</div>'; return; }
+        if(filtered.length===0){ list.innerHTML='<div style="text-align:center;opacity:0.4;padding:30px;font-family:Nunito,sans-serif;letter-spacing:2px;font-size:0.75rem;text-transform:uppercase;">Kayıt bulunamadı.</div>'; renderSources(); return; }
         let html='';
         filtered.forEach((e,i)=>{
             let tagLabel='Olay',theme='theme-gen',colorHex='#6b7280';
-            if(e.c==='war')      { tagLabel='SAVAŞ';    theme='theme-war'; colorHex='#8b1c1c'; }
-            else if(e.c==='science')   { tagLabel='BİLİM';    theme='theme-sci'; colorHex='#1a6647'; }
-            else if(e.c==='literature'){ tagLabel='EDEBİYAT'; theme='theme-lit'; colorHex='#7a1f52'; }
-            else if(e.c==='art')       { tagLabel='SANAT';    theme='theme-art'; colorHex='#3e1d72'; }
-            else if(e.c==='disaster')  { tagLabel='AFET/OLAY';theme='theme-dis'; colorHex='#8b4010'; }
-            else if(e.c==='empire')    { tagLabel='DEVLET';   theme='theme-emp'; colorHex='#7a5c10'; }
+            if(e.c==='war')      { tagLabel='SAVAŞ';    theme='theme-war'; colorHex='#d9453f'; }
+            else if(e.c==='science')   { tagLabel='BİLİM';    theme='theme-sci'; colorHex='#12957a'; }
+            else if(e.c==='literature'){ tagLabel='EDEBİYAT'; theme='theme-lit'; colorHex='#d2467f'; }
+            else if(e.c==='art')       { tagLabel='SANAT';    theme='theme-art'; colorHex='#7a5ad6'; }
+            else if(e.c==='disaster')  { tagLabel='AFET/OLAY';theme='theme-dis'; colorHex='#e07b1a'; }
+            else if(e.c==='empire')    { tagLabel='DEVLET';   theme='theme-emp'; colorHex='#b88a00'; }
+            else if(e.c==='birth')     { tagLabel='DOĞUM';    theme='theme-sci'; colorHex='#12957a'; }
+            else if(e.c==='death')     { tagLabel='ÖLÜM';     theme='theme-gen'; colorHex='#5f7d9a'; }
             let safeText=e.t.replace(/'/g,"\\'").replace(/"/g,"&quot;");
             html+=`
-            <div class="event-card ${theme}" style="animation-delay:${i*0.07}s">
-                <div class="ec-top">
-                    <div class="ec-top-left">
+            <article class="event-card ${theme}">
+                <div class="ec-year">${e.y}</div>
+                <div class="ec-main">
+                    <div class="ec-meta">
                         <input type="checkbox" class="custom-checkbox event-select-cb" data-idx="${i}" title="Afişe ekle">
-                        <span class="ec-year">${e.y}</span>
-                        <span class="ec-tag">${tagLabel}</span>
+                        <span class="ec-tag"><i class="fas fa-${({war:'shield-halved',science:'flask',literature:'feather-pointed',art:'palette',disaster:'fire',empire:'landmark',birth:'cake-candles',death:'dove'})[e.c]||'circle-info'}"></i><span class="ec-tag-t">${tagLabel}</span></span>
+                        <button class="share-btn" onclick="openPreviewSingle('${e.y}','${safeText}','${tagLabel}','${colorHex}','${e.c}')" title="Bu olayı paylaş"><i class="fas fa-share-nodes"></i></button>
                     </div>
-                    <div class="ec-actions">
-                        <button class="share-btn" onclick="openPreviewSingle('${e.y}','${safeText}','${tagLabel}','${colorHex}','${e.c}')" title="Bu Olayı Paylaş">
-                            <i class="fas fa-share-nodes"></i>
-                        </button>
-                    </div>
+                    <p class="ec-text">${e.t}</p>
+                    ${srcChip(e)}
                 </div>
-                <div class="ec-body">
-                    <div class="ec-text">${e.t}</div>
-                </div>
-            </div>`;
+            </article>`;
         });
         list.innerHTML=html;
+        list.querySelectorAll('.event-select-cb').forEach(cb=>cb.checked=secilenler.has(secimAnahtari(currentFilteredEvents[cb.dataset.idx])));
+        renderSources();
     }
 
     function filterEvents(cat) {
-        cancelSelectionMode(); activeFilter=cat;
+        activeFilter=cat;
         document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
         event.target.classList.add('active');
         renderEventsDOM();
     }
+
+    /* Seçimler sekmeler arasında birikir: Olaylar + Doğanlar + Ölenler tek posterde */
+    const secilenler=new Map();
+    const secimAnahtari=e=>`${e.c}|${e.y}|${e.t}`;
+    function updateSelectionButton() {
+        const n=secilenler.size;
+        document.getElementById('multiDownloadBtn').innerHTML=`<i class="fas fa-download"></i> Afişi indir${n?` (${n})`:''}`;
+    }
+    document.getElementById('historyList').addEventListener('change',ev=>{
+        const cb=ev.target.closest('.event-select-cb'); if(!cb) return;
+        const e=currentFilteredEvents[cb.dataset.idx];
+        if(cb.checked) secilenler.set(secimAnahtari(e),e); else secilenler.delete(secimAnahtari(e));
+        updateSelectionButton();
+    });
 
     function toggleSelectionMode() {
         const list=document.getElementById('historyList');
@@ -1538,20 +1549,20 @@
         const cancelBtn=document.getElementById('cancelSelectionBtn');
         if(!isSelectionMode){
             isSelectionMode=true; list.classList.add('selection-mode');
-            btn.innerHTML='<i class="fas fa-download"></i> AFİŞİ İNDİR';
-            btn.style.background='rgba(74,190,158,0.12)'; btn.style.borderColor='rgba(74,190,158,0.3)'; btn.style.color='var(--sci)';
+            updateSelectionButton();
+            btn.classList.add('is-active');
             cancelBtn.style.display='inline-block';
         } else { shareSelectedEvents(); }
     }
 
     function cancelSelectionMode() {
-        if(!isSelectionMode) return; isSelectionMode=false;
+        if(!isSelectionMode) return; isSelectionMode=false; secilenler.clear();
         const list=document.getElementById('historyList');
         const btn=document.getElementById('multiDownloadBtn');
         const cancelBtn=document.getElementById('cancelSelectionBtn');
         list.classList.remove('selection-mode');
-        btn.innerHTML='<i class="fas fa-check-square"></i> SEÇ & İNDİR';
-        btn.style.background='rgba(201,169,110,0.1)'; btn.style.borderColor='rgba(201,169,110,0.25)'; btn.style.color='var(--accent)';
+        btn.innerHTML='<i class="fas fa-check-square"></i> Seç & indir';
+        btn.classList.remove('is-active');
         cancelBtn.style.display='none';
         document.querySelectorAll('.custom-checkbox').forEach(cb=>cb.checked=false);
     }
@@ -1569,18 +1580,19 @@
     }
 
     function shareSelectedEvents() {
-        const checkboxes=document.querySelectorAll('.event-select-cb:checked');
-        if(checkboxes.length===0){ alert("Lütfen afişe eklemek istediğiniz olayları seçin."); return; }
+        if(secilenler.size===0){ alert("Lütfen afişe eklemek istediğiniz kayıtları seçin."); return; }
         let eventsToShare=[];
-        checkboxes.forEach(cb=>{
-            let idx=cb.getAttribute('data-idx'); let e=currentFilteredEvents[idx];
+        // Olay, doğum ve ölümler birlikte, eskiden yeniye
+        [...secilenler.values()].sort((a,b)=>(parseInt(a.y)||0)-(parseInt(b.y)||0)).forEach(e=>{
             let tagLabel='Olay',colorHex='#555';
-            if(e.c==='war')      { tagLabel='SAVAŞ';    colorHex='#8b1c1c'; }
-            else if(e.c==='science')   { tagLabel='BİLİM';    colorHex='#1a6647'; }
-            else if(e.c==='literature'){ tagLabel='EDEBİYAT'; colorHex='#7a1f52'; }
-            else if(e.c==='art')       { tagLabel='SANAT';    colorHex='#3e1d72'; }
-            else if(e.c==='disaster')  { tagLabel='AFET/OLAY';colorHex='#8b4010'; }
-            else if(e.c==='empire')    { tagLabel='DEVLET';   colorHex='#7a5c10'; }
+            if(e.c==='war')      { tagLabel='SAVAŞ';    colorHex='#d9453f'; }
+            else if(e.c==='science')   { tagLabel='BİLİM';    colorHex='#12957a'; }
+            else if(e.c==='literature'){ tagLabel='EDEBİYAT'; colorHex='#d2467f'; }
+            else if(e.c==='art')       { tagLabel='SANAT';    colorHex='#7a5ad6'; }
+            else if(e.c==='disaster')  { tagLabel='AFET/OLAY';colorHex='#e07b1a'; }
+            else if(e.c==='empire')    { tagLabel='DEVLET';   colorHex='#b88a00'; }
+            else if(e.c==='birth')     { tagLabel='DOĞUM';    colorHex='#12957a'; }
+            else if(e.c==='death')     { tagLabel='ÖLÜM';     colorHex='#5f7d9a'; }
             eventsToShare.push({y:e.y,t:e.t,tagLabel,colorHex,c:e.c});
         });
         openPreviewModal(eventsToShare);
@@ -1589,7 +1601,11 @@
     function openPreviewModal(eventsArray) {
         currentDownloadYear=eventsArray.length===1?eventsArray[0].y:'Toplu';
         const exportCanvas=document.getElementById('exportCanvasArea');
-        exportCanvas.querySelector('#expDate').innerText=document.getElementById('dFull').innerText;
+        
+        exportCanvas.querySelector('#expLeafMonth').innerText=document.getElementById('dMonth').innerText;
+        exportCanvas.querySelector('#expLeafYear').innerText=document.getElementById('dYear').innerText;
+        exportCanvas.querySelector('#expLeafNum').innerText=document.getElementById('dNum').innerText;
+        exportCanvas.querySelector('#expLeafWeek').innerText=document.getElementById('dWeek').innerText;
 
         // Mevsim ve ay fazı
         const seasonEl = exportCanvas.querySelector('#expSeasonBadge');
@@ -1602,10 +1618,14 @@
         const hijriTxt   = document.getElementById('hijriText').innerText;
         const seasonIconClass = seasonIcon ? seasonIcon.className : 'fas fa-sun';
         const moonIconClass   = moonIcon   ? moonIcon.className   : 'fas fa-moon';
-        if(seasonEl) seasonEl.innerHTML = `<i class="${seasonIconClass}" style="font-size:0.75rem;"></i> ${seasonTxt}`;
-        if(moonEl)   moonEl.innerHTML   = `<i class="${moonIconClass}" style="font-size:0.75rem;"></i> ${moonTxt}`;
-        if(hijriEl)  hijriEl.innerHTML  = `<i class="fas fa-mosque" style="font-size:0.75rem;"></i> ${hijriTxt}`;
-        const container=document.getElementById('exportCardsContainer');
+        if(seasonEl) seasonEl.innerHTML = `<i class="${seasonIconClass}" style="font-size:0.8rem;"></i> ${seasonTxt}`;
+        if(moonEl)   moonEl.innerHTML   = `<i class="${moonIconClass}" style="font-size:0.8rem;"></i> ${moonTxt}`;
+        if(hijriEl)  hijriEl.innerHTML  = `<i class="fas fa-mosque" style="font-size:0.8rem;"></i> ${hijriTxt}`;
+        const sd=currentSrcDay;
+        exportCanvas.querySelector('#expSpecial').textContent=sd?getDayInfo(sd.y,sd.m,sd.d).map(h=>h.n).join('  •  '):'';
+        const sadece=c=>eventsArray.every(e=>e.c===c);
+        exportCanvas.querySelector('.exp-title-deco-text').textContent=sadece('birth')?'✦ DOĞANLAR ✦':sadece('death')?'✦ ÖLENLER ✦':'✦ ✦ ✦';
+        const container=exportCanvas.querySelector('#exportCardsContainer');
         container.innerHTML='';
 
         let count=eventsArray.length;
@@ -1677,6 +1697,7 @@
             else if(ev.c==='art')        themeClass='exp-theme-art';
             else if(ev.c==='disaster')   themeClass='exp-theme-dis';
             else if(ev.c==='empire')     themeClass='exp-theme-emp';
+            else if(ev.c==='birth')      themeClass='exp-theme-sci';
 
             // Kategori ikonları (unicode semboller — font bağımsız)
             let catIcon = '◆';
@@ -1686,6 +1707,8 @@
             else if(ev.c==='art')         catIcon = '❋';
             else if(ev.c==='disaster')    catIcon = '⚡';
             else if(ev.c==='empire')      catIcon = '♛';
+            else if(ev.c==='birth')       catIcon = '★';
+            else if(ev.c==='death')       catIcon = '●';
 
             const singleCls=isSingle?' single-mode':'';
 
@@ -1713,15 +1736,19 @@
         currentPreviewMode = 'card';
         const _cb = document.getElementById('previewCardBtn');
         const _lb = document.getElementById('previewListBtn');
-        if(_cb){ _cb.style.background='var(--accent)'; _cb.style.color='#1a1200'; }
+        if(_cb){ _cb.style.background='var(--accent)'; _cb.style.color='#fff'; }
         if(_lb){ _lb.style.background='transparent'; _lb.style.color='var(--muted)'; }
 
         const cloneWrapper=document.getElementById('previewCloneWrapper');
         cloneWrapper.innerHTML='';
         cloneWrapper.classList.remove('list-mode');
         cloneWrapper.classList.add('card-mode');
+        applyDesignClasses();
+        exportCanvas.style.backgroundColor=currentExportBgColor;
+        fitPoster();
         cloneWrapper.innerHTML=exportCanvas.innerHTML;
 
+        buildEditor();
         document.getElementById('previewModal').style.display='flex';
 
         setTimeout(()=>{
@@ -1729,16 +1756,38 @@
             const w=previewBox.offsetWidth;
             const ratio=w/1080;
             cloneWrapper.style.transform=`scale(${ratio})`;
-            const actualH=exportCanvas.offsetHeight;
+            const actualH=cloneWrapper.offsetHeight||exportCanvas.offsetHeight;
             previewBox.style.height=`${actualH*ratio}px`;
         },20);
+    }
+
+    /* İndirmeden önce poster metinlerini düzenleme (asıl liste değişmez) */
+    function buildEditor() {
+        const list=document.getElementById('editList');
+        list.innerHTML=''; document.getElementById('editBox').open=false;
+        const canvas=document.getElementById('exportCanvasArea');
+        const years=canvas.querySelectorAll('.export-year');
+        let timer;
+        canvas.querySelectorAll('.export-text').forEach((el,i)=>{
+            const original=el.textContent;
+            const row=document.createElement('label'); row.className='edit-row';
+            const head=document.createElement('span'); head.textContent=years[i].textContent;
+            const area=document.createElement('textarea'); area.rows=3; area.value=original;
+            area.oninput=()=>{
+                el.textContent=area.value;
+                clearTimeout(timer); timer=setTimeout(refreshPreview,200);
+            };
+            const undo=document.createElement('button'); undo.type='button'; undo.textContent='Aslına döndür';
+            undo.onclick=ev=>{ ev.preventDefault(); area.value=original; area.oninput(); };
+            row.append(head,area,undo); list.appendChild(row);
+        });
     }
 
     function closePreview() {
         document.getElementById('previewModal').style.display='none';
         const cw = document.getElementById('previewCloneWrapper');
         cw.innerHTML='';
-        cw.classList.remove('list-mode','card-mode');
+        cw.classList.remove('list-mode','card-mode','ds-news','ds-modern');
     }
 
     async function downloadCard() {
@@ -1746,12 +1795,17 @@
         overlay.style.display='flex';
         const targetDiv=document.getElementById('exportCanvasArea');
         try {
-            const rawH = targetDiv.offsetHeight;
-            const capH = Math.min(rawH, 1350);
-            const canvas=await html2canvas(targetDiv,{
-                scale:2, width:1080, height:capH,
+            await document.fonts.ready;
+            fitPoster();
+            const big=await html2canvas(targetDiv,{
+                scale:2, width:1080, height:1350,
                 useCORS:true, backgroundColor:currentExportBgColor
             });
+            const canvas=document.createElement('canvas');
+            canvas.width=1080; canvas.height=1350;
+            const ctx=canvas.getContext('2d');
+            ctx.imageSmoothingQuality='high';
+            ctx.drawImage(big,0,0,1080,1350);
             const imageURL=canvas.toDataURL("image/png");
             const link=document.createElement('a');
             link.download=`MuGol_TarihteBugun_${currentDownloadYear}.png`;
@@ -1762,17 +1816,25 @@
     }
 
     /* ─── YARDIMCILAR ─── */
+    /* Hicri tarih: Aralık 2025 – 2026 için Diyanet ay başlangıçları,
+       diğer tarihler için Ümmü'l-Kura takvimi (±1 gün fark edebilir) */
+    const HICRI_AYLAR=['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
+    const DIYANET_AY_BASI=[ // [miladi yıl, ay, gün, hicri ay, hicri yıl]
+        [2025,12,21,7,1447],[2026,1,20,8,1447],[2026,2,19,9,1447],[2026,3,20,10,1447],[2026,4,18,11,1447],
+        [2026,5,18,12,1447],[2026,6,16,1,1448],[2026,7,15,2,1448],[2026,8,14,3,1448],[2026,9,12,4,1448],
+        [2026,10,12,5,1448],[2026,11,10,6,1448],[2026,12,10,7,1448]
+    ];
     function getHijriDate(date) {
-        const day=date.getDate(),month=date.getMonth(),year=date.getFullYear();
-        let m=month+1,y=year; if(m<3){y-=1;m+=12;}
-        let a=Math.floor(y/100),b=2-a+Math.floor(a/4); if(y<1583) b=0;
-        let jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+day+b-1524;
-        let z=jd-1948440+10632,n=Math.floor((z-1)/10631); z=z-10631*n+354;
-        let j=(Math.floor((10985-z)/5316))*(Math.floor((50*z)/17719))+(Math.floor(z/5670))*(Math.floor((43*z)/15238));
-        z=z-(Math.floor((30-j)/15))*(Math.floor((17719*j)/50))-(Math.floor(j/16))*(Math.floor((15238*j)/43))+29;
-        let mH=Math.floor(24*z/709),dH=z-Math.floor(709*mH/24),yH=30*n+j-30;
-        const hM=['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
-        return {d:dH,m:hM[mH-1],y:yH};
+        const t=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+        const ilk=Date.UTC(2025,11,21), son=Date.UTC(2026,11,31);
+        if(t>=ilk && t<=son){
+            const r=[...DIYANET_AY_BASI].reverse().find(x=>t>=Date.UTC(x[0],x[1]-1,x[2]));
+            return {d:Math.round((t-Date.UTC(r[0],r[1]-1,r[2]))/86400000)+1, m:HICRI_AYLAR[r[3]-1], y:r[4]};
+        }
+        const p={};
+        new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})
+            .formatToParts(new Date(t)).forEach(x=>p[x.type]=parseInt(x.value,10));
+        return {d:p.day, m:HICRI_AYLAR[p.month-1], y:p.year};
     }
     function getSeason(m,d) {
         if(m<2||(m===2&&d<21)) return {name:'Kış',icon:'fas fa-snowflake'};
@@ -1799,6 +1861,87 @@
     function applyJump(){ const y=parseInt(document.getElementById('jumpYear').value); if(y){cY=y;cM=parseInt(document.getElementById('jumpMonth').value);renderCal();selDay(1);togglePicker();} }
     function copyContent(){ if(!currentEvents.length) return; let txt=`📅 MuGöl Takvim (${document.getElementById('dFull').innerText})\n\n`; currentEvents.forEach(e=>txt+=`• ${e.y}: ${e.t}\n`); navigator.clipboard.writeText(txt).then(()=>alert("Tüm liste kopyalandı!")); }
 
+
+    /* İçerik 1080×1350'ye sığmazsa kart yazı ve boşluklarını orantılı küçültür */
+    function fitPoster() {
+        const canvas=document.getElementById('exportCanvasArea');
+        const box=canvas.querySelector('#exportCardsContainer');
+        const parts=[...box.querySelectorAll('.export-card, .export-meta, .export-year, .export-tag, .exp-cat-icon, .export-text')];
+        const props=['font-size','padding-top','padding-bottom','margin-bottom','min-height','row-gap'];
+        parts.concat(box).forEach(el=>props.forEach(p=>el.style.removeProperty(p)));
+        const base=parts.concat(box).map(el=>{ const cs=getComputedStyle(el); return props.map(p=>parseFloat(cs.getPropertyValue(p))||0); });
+        const room=1350-canvas.querySelector('.exp-masthead').offsetHeight-canvas.querySelector('.exp-footer').offsetHeight;
+        const needed=()=>{ box.style.flex='none'; const h=box.offsetHeight; box.style.flex=''; return h; };
+        for(let k=0.96; needed()>room && k>=0.3; k-=0.04){
+            parts.concat(box).forEach((el,i)=>props.forEach((p,j)=>{
+                if(base[i][j]) el.style.setProperty(p,(base[i][j]*k)+'px','important');
+            }));
+        }
+    }
+
+    function applyDesignClasses() {
+        const exportCanvas=document.getElementById('exportCanvasArea');
+        const cloneWrapper=document.getElementById('previewCloneWrapper');
+        [exportCanvas,cloneWrapper].forEach(el=>{
+            el.classList.remove('ds-news','ds-modern');
+            el.classList.add(currentDesign==='news'?'ds-news':'ds-modern');
+            el.classList.remove('th-blue','th-sunset','th-emerald','th-night');
+            el.classList.add('th-'+currentTheme);
+        });
+        document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('active',b.dataset.th===currentTheme));
+        const tr=document.getElementById('themeRow'); if(tr) tr.style.display=currentDesign==='news'?'none':'block';
+        const nb=document.getElementById('designNewsBtn'), mb=document.getElementById('designModernBtn');
+        const on=b=>{ if(b){ b.style.background='var(--accent)'; b.style.color='#fff'; } };
+        const off=b=>{ if(b){ b.style.background='transparent'; b.style.color='var(--muted)'; } };
+        if(currentDesign==='news'){ on(nb); off(mb); } else { on(mb); off(nb); }
+    }
+
+    function setDesign(d) {
+        currentDesign=d;
+        // Tasarıma uygun varsayılan arka plan rengi
+        const hex=d==='news'?designDefaultBg.news:themeBg[currentTheme];
+        currentExportBgColor=hex;
+        document.querySelectorAll('.color-swatch').forEach(sw=>{
+            const m=(sw.getAttribute('onclick')||'').includes("'"+hex+"'");
+            sw.classList.toggle('active',m);
+        });
+        const exportCanvas=document.getElementById('exportCanvasArea');
+        const cloneWrapper=document.getElementById('previewCloneWrapper');
+        const previewBox=document.getElementById('previewBox');
+        exportCanvas.style.backgroundColor=hex;
+        previewBox.style.backgroundColor=hex;
+        applyDesignClasses();
+        fitPoster();
+        cloneWrapper.innerHTML=exportCanvas.innerHTML;
+        setTimeout(()=>{
+            const ratio=previewBox.offsetWidth/1080;
+            cloneWrapper.style.transform=`scale(${ratio})`;
+            previewBox.style.height=`${(cloneWrapper.offsetHeight||exportCanvas.offsetHeight)*ratio}px`;
+        },20);
+    }
+
+    function refreshPreview() {
+        const exportCanvas=document.getElementById('exportCanvasArea');
+        const cloneWrapper=document.getElementById('previewCloneWrapper');
+        const previewBox=document.getElementById('previewBox');
+        exportCanvas.style.backgroundColor=currentExportBgColor;
+        previewBox.style.backgroundColor=currentExportBgColor;
+        fitPoster();
+        cloneWrapper.innerHTML=exportCanvas.innerHTML;
+        setTimeout(()=>{
+            const ratio=previewBox.offsetWidth/1080;
+            cloneWrapper.style.transform=`scale(${ratio})`;
+            previewBox.style.height=`${(cloneWrapper.offsetHeight||exportCanvas.offsetHeight)*ratio}px`;
+        },20);
+    }
+    function setTheme(t) {
+        currentTheme=t; currentExportBgColor=themeBg[t];
+        document.querySelectorAll('.color-swatch').forEach(sw=>{
+            sw.classList.toggle('active',(sw.getAttribute('onclick')||'').includes("'"+currentExportBgColor+"'"));
+        });
+        applyDesignClasses(); refreshPreview();
+    }
+
     function setPreviewMode(mode) {
         currentPreviewMode = mode;
         const exportCanvas = document.getElementById('exportCanvasArea');
@@ -1812,22 +1955,23 @@
             cloneWrapper.classList.remove('card-mode');
             cloneWrapper.classList.add('list-mode');
             if(cardBtn){ cardBtn.style.background='transparent'; cardBtn.style.color='var(--muted)'; }
-            if(listBtn){ listBtn.style.background='var(--accent)'; listBtn.style.color='#1a1200'; }
+            if(listBtn){ listBtn.style.background='var(--accent)'; listBtn.style.color='#fff'; }
         } else {
             exportCanvas.classList.remove('list-mode');
             exportCanvas.classList.add('card-mode');
             cloneWrapper.classList.remove('list-mode');
             cloneWrapper.classList.add('card-mode');
-            if(cardBtn){ cardBtn.style.background='var(--accent)'; cardBtn.style.color='#1a1200'; }
+            if(cardBtn){ cardBtn.style.background='var(--accent)'; cardBtn.style.color='#fff'; }
             if(listBtn){ listBtn.style.background='transparent'; listBtn.style.color='var(--muted)'; }
         }
         // Refresh clone
+        fitPoster();
         cloneWrapper.innerHTML = exportCanvas.innerHTML;
         setTimeout(() => {
             const w = previewBox.offsetWidth;
             const ratio = w / 1080;
             cloneWrapper.style.transform = `scale(${ratio})`;
-            const actualH = exportCanvas.offsetHeight;
+            const actualH = cloneWrapper.offsetHeight || exportCanvas.offsetHeight;
             previewBox.style.height = `${actualH * ratio}px`;
         }, 20);
     }
@@ -1835,12 +1979,14 @@
     function toggleTheme() {
         const root = document.documentElement;
         const icon = document.getElementById('themeIcon');
-        if (root.classList.contains('light-mode')) {
-            root.classList.remove('light-mode');
+        if (root.classList.contains('dark-mode')) {
+            root.classList.remove('dark-mode');
             icon.className = 'fas fa-moon';
+            document.querySelector('meta[name=theme-color]').content = '#eaf4fd';
         } else {
-            root.classList.add('light-mode');
+            root.classList.add('dark-mode');
             icon.className = 'fas fa-sun';
+            document.querySelector('meta[name=theme-color]').content = '#0c1a2b';
         }
     }
 
