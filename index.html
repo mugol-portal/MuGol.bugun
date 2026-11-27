@@ -937,6 +937,12 @@ html body #exportCanvasArea.ds-modern, html body #previewCloneWrapper.ds-modern 
 html body #exportCanvasArea.ds-modern.th-sunset, html body #previewCloneWrapper.ds-modern.th-sunset { --ink:#4a1d2e;--a1:#d9453f;--a2:#f08a3c;--a3:#ffb347;--g1:rgba(255,179,71,.42);--g2:rgba(240,90,90,.28);--dot:rgba(200,100,40,.12);--mut:#a58a7a;--ln:#f6d5b8; }
 html body #exportCanvasArea.ds-modern.th-emerald, html body #previewCloneWrapper.ds-modern.th-emerald { --ink:#0f3b33;--a1:#0f8a6d;--a2:#1fb58f;--a3:#5fd6b3;--g1:rgba(95,214,179,.40);--g2:rgba(31,181,143,.28);--dot:rgba(15,138,109,.12);--mut:#6f9a8e;--ln:#bfe8d9; }
 html body #exportCanvasArea.ds-modern.th-night, html body #previewCloneWrapper.ds-modern.th-night { --ink:#1d2150;--a1:#3d47a8;--a2:#5a66c9;--a3:#8e97e6;--g1:rgba(142,151,230,.40);--g2:rgba(90,102,201,.28);--dot:rgba(61,71,168,.12);--mut:#555a85;--ln:#c9cdf0; }
+html body #exportCanvasArea.ds-modern.th-rose, html body #previewCloneWrapper.ds-modern.th-rose { --ink:#4d1832;--a1:#c2336f;--a2:#e0558c;--a3:#f78fb3;--g1:rgba(247,143,179,.40);--g2:rgba(224,85,140,.26);--dot:rgba(194,51,111,.12);--mut:#9a7083;--ln:#f5c9da; }
+html body #exportCanvasArea.ds-modern.th-lavender, html body #previewCloneWrapper.ds-modern.th-lavender { --ink:#2f1f52;--a1:#6b3fb5;--a2:#8b62d6;--a3:#b794f4;--g1:rgba(183,148,244,.40);--g2:rgba(139,98,214,.26);--dot:rgba(107,63,181,.12);--mut:#7f7298;--ln:#dccdf7; }
+html body #exportCanvasArea.ds-modern.th-turquoise, html body #previewCloneWrapper.ds-modern.th-turquoise { --ink:#0b3942;--a1:#087f93;--a2:#12a4b8;--a3:#4fd1dc;--g1:rgba(79,209,220,.40);--g2:rgba(18,164,184,.26);--dot:rgba(8,127,147,.12);--mut:#5f8b92;--ln:#b5e6eb; }
+html body #exportCanvasArea.ds-modern.th-flag, html body #previewCloneWrapper.ds-modern.th-flag { --ink:#4a0b10;--a1:#c20f1c;--a2:#e30a17;--a3:#f4535c;--g1:rgba(244,83,92,.40);--g2:rgba(227,10,23,.26);--dot:rgba(194,15,28,.12);--mut:#97696c;--ln:#f7c4c7; }
+html body #exportCanvasArea.ds-modern.th-gold, html body #previewCloneWrapper.ds-modern.th-gold { --ink:#3d2e08;--a1:#8f6a0a;--a2:#b8890f;--a3:#e0b43c;--g1:rgba(224,180,60,.40);--g2:rgba(184,137,15,.26);--dot:rgba(143,106,10,.12);--mut:#8d7f58;--ln:#ecdca6; }
+html body #exportCanvasArea.ds-modern.th-coffee, html body #previewCloneWrapper.ds-modern.th-coffee { --ink:#3a2418;--a1:#7a4a2c;--a2:#9c6540;--a3:#c4936b;--g1:rgba(196,147,107,.40);--g2:rgba(156,101,64,.26);--dot:rgba(122,74,44,.12);--mut:#8c7565;--ln:#e3cdb9; }
 html body #exportCanvasArea.ds-modern .exp-paper, html body #previewCloneWrapper.ds-modern .exp-paper { background-image:radial-gradient(circle at 8% 6%,var(--g1),transparent 36%),radial-gradient(circle at 96% 40%,rgba(122,90,214,.10),transparent 30%),radial-gradient(circle at 90% 98%,var(--g2),transparent 40%),radial-gradient(var(--dot) 1.4px,transparent 1.7px) !important; }
 html body #exportCanvasArea.ds-modern .exp-outer-border, html body #previewCloneWrapper.ds-modern .exp-outer-border { border-color:var(--ink); }
 html body #exportCanvasArea.ds-modern .exp-inner-border, html body #previewCloneWrapper.ds-modern .exp-inner-border { border-color:var(--a3); }
@@ -982,9 +988,14 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
         .edit-row button { margin-top:4px; border:none; background:none; padding:0; color:var(--accent2); font-weight:800; cursor:pointer; }
         html body #exportCanvasArea #expSpecial, html body #previewCloneWrapper #expSpecial { text-align:center; font-weight:900; font-size:1.15rem; color:#000; margin:0 0 12px; }
         html body #exportCanvasArea #expSpecial:empty, html body #previewCloneWrapper #expSpecial:empty { display:none; }
-        html body #exportCanvasArea .exp-footer-url, html body #previewCloneWrapper .exp-footer-url { display:flex; width:max-content; margin:10px auto 0; align-items:center; gap:12px; background:#fff; border:2px solid #c9dff2; border-radius:99px; padding:6px 22px 6px 8px; line-height:1.3; }
+        html body #exportCanvasArea .exp-footer-url, html body #previewCloneWrapper .exp-footer-url { display:flex; width:max-content; margin:10px auto 0; align-items:center; gap:12px; background:#fff; border:2px solid var(--ln,#c9dff2); border-radius:99px; padding:6px 22px 6px 8px; line-height:1.3; }
         html body #exportCanvasArea .exp-footer-url img, html body #previewCloneWrapper .exp-footer-url img { width:52px; height:52px; border-radius:50%; object-fit:cover; display:block; }
         html body #exportCanvasArea .exp-footer-url span, html body #previewCloneWrapper .exp-footer-url span { padding-left:6px; }
+        html body #exportCanvasArea.ds-modern .export-card .export-meta, html body #previewCloneWrapper.ds-modern .export-card .export-meta { background:transparent !important; }
+        html body #exportCanvasArea.ds-modern .export-card .export-text, html body #previewCloneWrapper.ds-modern .export-card .export-text { text-wrap:pretty; }
+        html body #exportCanvasArea.list-mode .export-card .export-text, html body #previewCloneWrapper.list-mode .export-card .export-text { padding-right:26px !important; }
+        .tpl-row:has([data-th]) { display:grid; grid-template-columns:repeat(5,1fr); }
+        .tpl-btn[data-th] { min-width:0; font-size:.62rem; }
         .tpl-row { display:flex; gap:6px; margin-bottom:12px; width:100%; }
         .tpl-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; padding:7px 2px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--muted); font-size:.68rem; font-weight:800; cursor:pointer; transition:.15s; }
         .tpl-btn i { width:26px; height:26px; border-radius:50%; display:block; box-shadow:0 2px 6px rgba(0,0,0,.25); }
@@ -1025,6 +1036,12 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
                     <button class="tpl-btn" data-th="sunset" onclick="setTheme('sunset')"><i style="background:linear-gradient(135deg,#ffb347,#d9453f)"></i>Gün batımı</button>
                     <button class="tpl-btn" data-th="emerald" onclick="setTheme('emerald')"><i style="background:linear-gradient(135deg,#5fd6b3,#0f8a6d)"></i>Zümrüt</button>
                     <button class="tpl-btn" data-th="night" onclick="setTheme('night')"><i style="background:linear-gradient(135deg,#8e97e6,#1d2150)"></i>Gece</button>
+                    <button class="tpl-btn" data-th="rose" onclick="setTheme('rose')"><i style="background:linear-gradient(135deg,#f78fb3,#c2336f)"></i>Gül</button>
+                    <button class="tpl-btn" data-th="lavender" onclick="setTheme('lavender')"><i style="background:linear-gradient(135deg,#b794f4,#6b3fb5)"></i>Lavanta</button>
+                    <button class="tpl-btn" data-th="turquoise" onclick="setTheme('turquoise')"><i style="background:linear-gradient(135deg,#4fd1dc,#087f93)"></i>Turkuaz</button>
+                    <button class="tpl-btn" data-th="flag" onclick="setTheme('flag')"><i style="background:linear-gradient(135deg,#f4535c,#c20f1c)"></i>Al Bayrak</button>
+                    <button class="tpl-btn" data-th="gold" onclick="setTheme('gold')"><i style="background:linear-gradient(135deg,#e0b43c,#8f6a0a)"></i>Altın</button>
+                    <button class="tpl-btn" data-th="coffee" onclick="setTheme('coffee')"><i style="background:linear-gradient(135deg,#c4936b,#7a4a2c)"></i>Kahve</button>
                 </div>
             </div>
             <div style="display:flex;gap:6px;margin-bottom:8px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:4px;">
@@ -1332,7 +1349,7 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
     let currentPreviewMode='card'; // 'card' or 'list'
     let currentDesign='modern'; // 'modern' or 'news'
     let currentTheme='blue';
-    const themeBg={blue:'#eaf4fd',sunset:'#fff3e6',emerald:'#e8f8f2',night:'#e8eaf8'};
+    const themeBg={blue:'#eaf4fd',sunset:'#fff3e6',emerald:'#e8f8f2',night:'#e8eaf8',rose:'#fdeef4',lavender:'#f3eefd',turquoise:'#e6f8fa',flag:'#fff0f0',gold:'#fcf6e3',coffee:'#f7efe7'};
     const designDefaultBg={modern:'#eaf4fd', news:'#f4edd8'};
     const today = new Date();
 
@@ -1822,7 +1839,7 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
     const DIYANET_AY_BASI=[ // [miladi yıl, ay, gün, hicri ay, hicri yıl]
         [2025,12,21,7,1447],[2026,1,20,8,1447],[2026,2,19,9,1447],[2026,3,20,10,1447],[2026,4,18,11,1447],
         [2026,5,18,12,1447],[2026,6,16,1,1448],[2026,7,15,2,1448],[2026,8,14,3,1448],[2026,9,12,4,1448],
-        [2026,10,12,5,1448],[2026,11,10,6,1448],[2026,12,10,7,1448]
+        [2026,10,12,5,1448],[2026,11,11,6,1448],[2026,12,10,7,1448]
     ];
     function getHijriDate(date) {
         const t=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
@@ -1872,11 +1889,15 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
         const base=parts.concat(box).map(el=>{ const cs=getComputedStyle(el); return props.map(p=>parseFloat(cs.getPropertyValue(p))||0); });
         const room=1350-canvas.querySelector('.exp-masthead').offsetHeight-canvas.querySelector('.exp-footer').offsetHeight;
         const needed=()=>{ box.style.flex='none'; const h=box.offsetHeight; box.style.flex=''; return h; };
-        for(let k=0.96; needed()>room && k>=0.3; k-=0.04){
-            parts.concat(box).forEach((el,i)=>props.forEach((p,j)=>{
-                if(base[i][j]) el.style.setProperty(p,(base[i][j]*k)+'px','important');
+        const n=box.querySelectorAll('.export-card').length;
+        const liste=canvas.classList.contains('list-mode');
+        // Kayıt azsa boşluk kalmasın diye büyüt; sığmıyorsa küçült
+        let k=liste ? 1.4 : (n<=2 ? 1.35 : n<=6 ? 1.15 : 1);
+        const tasiyor=()=>needed()>room-36 || parts.some(el=>el.matches('.export-year, .export-text, .export-meta') && el.clientWidth>0 && el.scrollWidth>el.clientWidth+2);
+        const uygula=()=>parts.concat(box).forEach((el,i)=>props.forEach((p,j)=>{
+                if(base[i][j]) el.style.setProperty(p,(base[i][j]*(k<1 ? Math.pow(k,j?1.8:0.6) : k))+'px','important');
             }));
-        }
+        for(uygula(); tasiyor() && k>0.2; ){ k-=0.04; uygula(); }
     }
 
     function applyDesignClasses() {
@@ -1885,7 +1906,7 @@ html body #exportCanvasArea.ds-modern .exp-footer-src, html body #previewCloneWr
         [exportCanvas,cloneWrapper].forEach(el=>{
             el.classList.remove('ds-news','ds-modern');
             el.classList.add(currentDesign==='news'?'ds-news':'ds-modern');
-            el.classList.remove('th-blue','th-sunset','th-emerald','th-night');
+            el.classList.remove(...Object.keys(themeBg).map(k=>'th-'+k));
             el.classList.add('th-'+currentTheme);
         });
         document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('active',b.dataset.th===currentTheme));
